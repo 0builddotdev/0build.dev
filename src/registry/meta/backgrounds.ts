@@ -402,7 +402,7 @@ export default {
       type: 'vd',
       name: 'gradient-position',
       description:
-        'Sets gradient position/interpolation via --gradient-position, falling back to oklab.',
+        'Sets gradient position/interpolation via --gradient-position, falling back to oklab. Starting with v0.6.12, you can now pass the position/interpolation directly to the conic, linear, and radial classes.',
       keywords: ['gradient', 'position', 'background', 'oklab', 'interpolation'],
     },
 

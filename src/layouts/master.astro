@@ -32,12 +32,88 @@ const { doc } = Astro.props;
 
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/css/kit.min.css"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/css/kit.min.css"
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/css/chart.min.css"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/css/chart.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/css/rte.min.css"
+    />
+
+    <style is:inline>
+      .z-rte-body .ProseMirror strong {
+        font-weight: 700;
+      }
+
+      .z-rte-body .ProseMirror u {
+        --z-u-font-weight: 500;
+        --z-u-underline-offset: 4px;
+
+        font-weight: var(--z-u-font-weight);
+        text-decoration-line: underline;
+        text-underline-offset: var(--z-u-underline-offset);
+      }
+
+      .z-rte-body .ProseMirror ol {
+        list-style-type: decimal;
+      }
+
+      .z-rte-body .ProseMirror ul {
+        list-style-type: disc;
+      }
+
+      .z-rte-body .ProseMirror ol,
+      .z-rte-body .ProseMirror ul {
+        --z-list-indent: 32px;
+
+        padding-inline-start: var(--z-list-indent);
+      }
+
+      .z-rte .ProseMirror h1 {
+        font-size: calc(var(--z-global-font-size) * 3.052);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+      }
+
+      .z-rte .ProseMirror h2 {
+        font-size: calc(var(--z-global-font-size) * 2.441);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .z-rte .ProseMirror h3 {
+        font-size: calc(var(--z-global-font-size) * 1.953);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+      }
+
+      .z-rte .ProseMirror h4 {
+        font-size: calc(var(--z-global-font-size) * 1.563);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+      }
+
+      .z-rte .ProseMirror h5 {
+        font-size: calc(var(--z-global-font-size) * 1.25);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+      }
+
+      .z-rte .ProseMirror h6 {
+        font-size: var(--z-global-font-size);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.4;
+      }
+    </style>
 
     <script is:inline>
       const htmlElement = document.documentElement;
@@ -64,7 +140,7 @@ const { doc } = Astro.props;
       ))}
 
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/hwc/core.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/hwc/core.iife.js"
       type="module"
     ></script>
   </head>
@@ -86,26 +162,30 @@ const { doc } = Astro.props;
     <script
       is:inline
       type="module"
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/runtime.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/runtime.iife.js"
     ></script>
     <script
       is:inline
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/uikit.min.js"
-    ></script>
-    <script
-      is:inline
-      type="module"
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/hwc/icon.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/uikit.min.js"
     ></script>
     <script
       is:inline
       type="module"
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/hwc/chart.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/hwc/icon.iife.js"
     ></script>
     <script
       is:inline
       type="module"
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.6.13/dist/js/hwc/components.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/hwc/chart.iife.js"
+    ></script>
+    <script
+      is:inline
+      type="module"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/hwc/components.iife.js"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.7.9/dist/js/hwc/rte.iife.js"
+      type="module"
     ></script>
     <script
       is:inline

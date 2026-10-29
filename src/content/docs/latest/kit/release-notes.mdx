@@ -7,7 +7,20 @@ title: Release Notes
 meta:
   robots: noindex
 tbc: false
+dot: true
 ---
+
+## October 26, 2026
+
+**v0.7.9**
+
+- Add [Rich Text Editor](/docs/latest/kit/rte) and [KV](/docs/latest/kit/kv) components.
+- Add [Rewriter](https://play.0build.dev/rewrite) to the ecosystem, allowing you to rewrite HTML into proper 0build syntax or convert it to shorthand (and vice versa).
+- Fix many bugs in the runtime engine and reduce the raw IIFE bundle size by `~45%`.
+- Upgrade Lucide from `^0.577.0` to `^1.61.0`. Lucide v1 removed all brand icons (such as `github`, `gitlab`, `slack`, `figma`, `facebook`, `instagram` and `linkedin`), so `z-icon` can no longer render them. Use a custom SVG or an alternative such as [Simple Icons](https://simpleicons.org/) instead. See [Lucide's migration guide](https://lucide.dev/guide/lucide/migration) for the full list.
+- Decouple `z-icon` and `z-chart` from the core components. If you don't use them, you no longer need the `window.zApexCharts = {};` and `window.zLucide = {};` placeholders, and the core components won't crash without them.
+
+These are significant internal changes. Apart from the removed brand icons, we don't expect any breaking changes, but if you find one, please report it on [GitHub](https://github.com/0builddotdev/0build/issues).
 
 ## October 23, 2026
 

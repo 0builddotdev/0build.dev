@@ -227,7 +227,8 @@ const tbc = transformHeadings(headings);
               style={stl({
                 "--size": "4",
               })}
-              icon="menu"></z-icon>
+              icon="menu"
+            ></z-icon>
           </button>
         </div>
         <div
@@ -249,14 +250,23 @@ const tbc = transformHeadings(headings);
               <a
                 class="z-focus-visible"
                 href="https://play.0build.dev/playground"
-                target="_blank">Playground</a
+                target="_blank"
               >
+                Playground
+              </a>
               <a
                 class="z-focus-visible"
                 href="https://play.0build.dev/convert"
                 target="_blank"
               >
                 Converter
+              </a>
+              <a
+                class="z-focus-visible"
+                href="https://play.0build.dev/rewrite"
+                target="_blank"
+              >
+                Rewriter
               </a>
               <a
                 class="z-focus-visible"
@@ -279,13 +289,11 @@ const tbc = transformHeadings(headings);
                 <z-icon
                   class="dark-slide-icon dark-slide-moon dark:dark-slide-moon"
                   icon="moon"
-                >
-                </z-icon>
+                ></z-icon>
                 <z-icon
                   class="dark-slide-icon dark-slide-sun dark:dark-slide-sun"
                   icon="sun"
-                >
-                </z-icon>
+                ></z-icon>
               </template>
             </z-lsh>
             <div class="z-inline">
@@ -299,8 +307,7 @@ const tbc = transformHeadings(headings);
                     "--size": "4",
                   })}
                   icon="settings"
-                >
-                </z-icon>
+                ></z-icon>
               </button>
               <div
                 class="z-drop min-w p bg border-w border/o"
@@ -320,49 +327,47 @@ const tbc = transformHeadings(headings);
                     "--space-y": "6",
                   })}
                 >
-                  {
-                    [
-                      {
-                        label: "Choose a layout",
-                        group: "layout",
-                        options: [
-                          { value: "z-layout-small", text: "Sm" },
-                          { value: "z-layout-default", text: "Base" },
-                          { value: "z-layout-medium", text: "Md" },
-                        ],
-                      },
-                    ].map((a) => (
-                      <div>
-                        <div class="z-form-label">{a.label}</div>
-                        <div
-                          class="display-flex gap-x mt"
-                          style={stl({
-                            "--gap-x": "2",
-                            "--mt": "2",
-                          })}
-                        >
-                          {a.options.map((b) => (
-                            <z-lsh
-                              group={a.group}
-                              value={b.value}
-                              cls="ts z-button z-button-default z-button-xsmall"
-                            >
-                              <template data-fn="template">
-                                <z-icon
-                                  class="ts-icon color"
-                                  style={stl({
-                                    "--color": "var(--color-blue-500)",
-                                  })}
-                                  icon="check"
-                                />
-                                {b.text}
-                              </template>
-                            </z-lsh>
-                          ))}
-                        </div>
+                  {[
+                    {
+                      label: "Choose a layout",
+                      group: "layout",
+                      options: [
+                        { value: "z-layout-small", text: "Sm" },
+                        { value: "z-layout-default", text: "Base" },
+                        { value: "z-layout-medium", text: "Md" },
+                      ],
+                    },
+                  ].map((a) => (
+                    <div>
+                      <div class="z-form-label">{a.label}</div>
+                      <div
+                        class="display-flex gap-x mt"
+                        style={stl({
+                          "--gap-x": "2",
+                          "--mt": "2",
+                        })}
+                      >
+                        {a.options.map((b) => (
+                          <z-lsh
+                            group={a.group}
+                            value={b.value}
+                            cls="ts z-button z-button-default z-button-xsmall"
+                          >
+                            <template data-fn="template">
+                              <z-icon
+                                class="ts-icon color"
+                                style={stl({
+                                  "--color": "var(--color-blue-500)",
+                                })}
+                                icon="check"
+                              />
+                              {b.text}
+                            </template>
+                          </z-lsh>
+                        ))}
                       </div>
-                    ))
-                  }
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -387,79 +392,75 @@ const tbc = transformHeadings(headings);
             data-z-nav="collapsible: false"
           >
             <li class="z-nav-header">Documentation</li>
-            {
-              Object.keys(groups[project as "kit" | "style"]).map((a) => (
-                <li
-                  class={`z-parent ${entry.data.group === a ? "z-open" : ""}`}
-                >
-                  <a href="#">
-                    {transformTitles(a)} <span data-z-nav-parent-icon />
-                  </a>
-                  <ul class="z-nav-sub" hidden={entry.data.group !== a}>
-                    {groups[project as "kit" | "style"][a as "getting-started"]
-                      .sort((z: Group, y: Group) => {
-                        if (["getting-started"].includes(a)) {
-                          return (z.order || 0) - (y.order || 0);
-                        }
+            {Object.keys(groups[project as "kit" | "style"]).map((a) => (
+              <li class={`z-parent ${entry.data.group === a ? "z-open" : ""}`}>
+                <a href="#">
+                  {transformTitles(a)} <span data-z-nav-parent-icon />
+                </a>
+                <ul class="z-nav-sub" hidden={entry.data.group !== a}>
+                  {groups[project as "kit" | "style"][a as "getting-started"]
+                    .sort((z: Group, y: Group) => {
+                      if (["getting-started"].includes(a)) {
+                        return (z.order || 0) - (y.order || 0);
+                      }
 
-                        return z.text.localeCompare(y.text);
-                      })
-                      .map((z: Group, y) => (
-                        <li
-                          id={`test-${y}`}
-                          class={isActive(z.href) ? "z-active" : ""}
+                      return z.text.localeCompare(y.text);
+                    })
+                    .map((z: Group, y) => (
+                      <li
+                        id={`test-${y}`}
+                        class={isActive(z.href) ? "z-active" : ""}
+                      >
+                        <a
+                          class="display-flex items-center justify-between"
+                          href={`/docs/latest/${z.href}`}
                         >
-                          <a
-                            class="display-flex items-center justify-between"
-                            href={`/docs/latest/${z.href}`}
-                          >
-                            <span class="flex-1">{z.text}</span>
-                            {z.dot === true ? (
+                          <span class="flex-1">{z.text}</span>
+                          {z.dot === true ? (
+                            <span
+                              class="relative display-flex size flex-none"
+                              style="--size: 2;"
+                            >
                               <span
-                                class="relative display-flex size flex-none"
-                                style="--size: 2;"
-                              >
-                                <span
-                                  class="bg/o absolute display-inline-flex h-full w-full animate-ping rounded-full"
-                                  style="--bg: var(--color-blue-500); --bg-opacity: 75%"
-                                />
-                                <span
-                                  class="bg relative display-inline-flex size rounded-full"
-                                  style="--bg: var(--color-blue-500); --size: 2"
-                                />
-                              </span>
-                            ) : (
-                              ""
-                            )}
-                          </a>
-                          {z.submenu ? (
-                            <ul>
-                              {z.submenu.map((y) => (
-                                <li>
-                                  <a
-                                    class="display-flex items-center justify-between"
-                                    href={y.href}
-                                    target={y.target || "_self"}
-                                  >
-                                    <span class="flex-1">{y.text}</span>
-                                    {y.href.startsWith("http") ? (
-                                      <z-icon icon="external-link" />
-                                    ) : (
-                                      ""
-                                    )}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
+                                class="bg/o absolute display-inline-flex h-full w-full animate-ping rounded-full"
+                                style="--bg: var(--color-blue-500); --bg-opacity: 75%"
+                              />
+                              <span
+                                class="bg relative display-inline-flex size rounded-full"
+                                style="--bg: var(--color-blue-500); --size: 2"
+                              />
+                            </span>
                           ) : (
                             ""
                           )}
-                        </li>
-                      ))}
-                  </ul>
-                </li>
-              ))
-            }
+                        </a>
+                        {z.submenu ? (
+                          <ul>
+                            {z.submenu.map((y) => (
+                              <li>
+                                <a
+                                  class="display-flex items-center justify-between"
+                                  href={y.href}
+                                  target={y.target || "_self"}
+                                >
+                                  <span class="flex-1">{y.text}</span>
+                                  {y.href.startsWith("http") ? (
+                                    <z-icon icon="external-link" />
+                                  ) : (
+                                    ""
+                                  )}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          ""
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              </li>
+            ))}
           </ul>
 
           <ul
@@ -524,8 +525,7 @@ const tbc = transformHeadings(headings);
         "--bg": "var(--z-border)",
         "--bg-o": "var(--z-border-o)",
       })}
-    >
-    </div>
+    ></div>
     <div class="root-main">
       <div
         class="mx-auto grid w-full max-w-2xl grid-cols gap pt md:pb xl:max-w-5xl"
@@ -537,19 +537,15 @@ const tbc = transformHeadings(headings);
         })}
       >
         <div class="px sm:px" style={stl({ "--px": "4", "--sm-px": "6" })}>
-          <h1 class="z-h1">
-            {entry.data.title}
-          </h1>
+          <h1 class="z-h1">{entry.data.title}</h1>
 
-          {
-            entry.data.lead ? (
-              <p class="z-text-lead mt" style={stl({ "--mt": "2" })}>
-                {entry.data.lead}
-              </p>
-            ) : (
-              ""
-            )
-          }
+          {entry.data.lead ? (
+            <p class="z-text-lead mt" style={stl({ "--mt": "2" })}>
+              {entry.data.lead}
+            </p>
+          ) : (
+            ""
+          )}
 
           <div
             class="mt display-flex gap-x"
@@ -565,95 +561,86 @@ const tbc = transformHeadings(headings);
                 style={stl({
                   "--size": "4",
                 })}
-                icon="badge-alert"></z-icon>
+                icon="badge-alert"
+              ></z-icon>
               <span class="">Report an Issue</span>
             </a>
 
-            {
-              entry.data.context ? (
-                <a
-                  class="z-button z-button-default z-button-xsmall"
-                  href={entry.data.context}
-                  target="_blank"
-                >
-                  <z-icon
-                    class="size"
-                    style={stl({
-                      "--size": "4",
-                    })}
-                    icon="sparkles"
-                  />
-                  <span class="">Contexts</span>
-                </a>
-              ) : (
-                ""
-              )
-            }
+            {entry.data.context ? (
+              <a
+                class="z-button z-button-default z-button-xsmall"
+                href={entry.data.context}
+                target="_blank"
+              >
+                <z-icon
+                  class="size"
+                  style={stl({
+                    "--size": "4",
+                  })}
+                  icon="sparkles"
+                />
+                <span class="">Contexts</span>
+              </a>
+            ) : (
+              ""
+            )}
           </div>
 
-          {
-            entry.data.wip === true ? (
-              <div class="z-alert-warning z-alert mt" style="--mt: 6">
-                This documentation is a work in progress.
-              </div>
-            ) : (
-              ""
-            )
-          }
+          {entry.data.wip === true ? (
+            <div class="z-alert-warning z-alert mt" style="--mt: 6">
+              This documentation is a work in progress.
+            </div>
+          ) : (
+            ""
+          )}
 
-          {
-            entry.data.tbc === false ? (
-              ""
-            ) : tbc.length > 0 ? (
-              <Fragment>
-                <h2
-                  class="z-h2 mt"
-                  style="--mt: 10"
-                  id="docs-table-of-contents"
-                >
-                  Table of contents
-                </h2>
+          {entry.data.tbc === false ? (
+            ""
+          ) : tbc.length > 0 ? (
+            <Fragment>
+              <h2 class="z-h2 mt" style="--mt: 10" id="docs-table-of-contents">
+                Table of contents
+              </h2>
 
-                <ul
-                  class="z-nav z-nav-default ml mt"
-                  style="--z-nav-sub-width: 0; --z-nav-item-display: inline-flex; --ml: -2; --mt: 6"
-                >
-                  {tbc.map((a) => (
-                    <li>
-                      <a href={`#${a.slug}`} data-z-scroll="offset: 40">
-                        <z-icon
-                          class="color mr size"
-                          style="--color: var(--z-danger); --mr: 2; --size: 4"
-                          icon="hash"
-                        />
-                        {a.text}
-                      </a>
-                      {a.children ? (
-                        <ul class="z-nav-sub">
-                          {a.children.map((b) => (
-                            <li>
-                              <a href={`#${b.slug}`} data-z-scroll="offset: 40">
-                                <z-icon
-                                  class="color mr size"
-                                  style="--color: var(--z-danger); --mr: 2; --size: 4"
-                                  icon="hash"
-                                />
-                                {b.text}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        ""
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </Fragment>
-            ) : (
-              ""
-            )
-          }
+              <ul
+                class="z-nav z-nav-default ml mt"
+                style="--z-nav-sub-width: 0; --z-nav-item-display: inline-flex; --ml: -2; --mt: 6"
+              >
+                {tbc.map((a) => (
+                  <li>
+                    <a href={`#${a.slug}`} data-z-scroll="offset: 40">
+                      <z-icon
+                        class="color mr size"
+                        style="--color: var(--z-danger); --mr: 2; --size: 4"
+                        icon="hash"
+                      />
+                      {a.text}
+                    </a>
+                    {a.children ? (
+                      <ul class="z-nav-sub">
+                        {a.children.map((b) => (
+                          <li>
+                            <a href={`#${b.slug}`} data-z-scroll="offset: 40">
+                              <z-icon
+                                class="color mr size"
+                                style="--color: var(--z-danger); --mr: 2; --size: 4"
+                                icon="hash"
+                              />
+                              {b.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      ""
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Fragment>
+          ) : (
+            ""
+          )}
 
           <Content />
         </div>
@@ -669,11 +656,11 @@ const tbc = transformHeadings(headings);
   >
     <div class="z-offcanvas-bar p" style="--p: 4">
       <div class="mb display-flex justify-center" style="--mb: 4">
-        <button
-          class="z-button z-button-secondary z-button-xsmall z-offcanvas-close"
-        >
+        <button class="z-button z-button-secondary z-button-xsmall z-offcanvas-close">
           <z-icon icon="arrow-left"></z-icon>
-          <span class="ml" style="--ml: 2">Close</span>
+          <span class="ml" style="--ml: 2">
+            Close
+          </span>
         </button>
       </div>
 
@@ -684,77 +671,75 @@ const tbc = transformHeadings(headings);
         data-z-nav="collapsible: false"
       >
         <li class="z-nav-header">Documentation</li>
-        {
-          Object.keys(groups[project as "kit" | "style"]).map((a) => (
-            <li class={`z-parent ${entry.data.group === a ? "z-open" : ""}`}>
-              <a href="#">
-                {titleCase(a)} <span data-z-nav-parent-icon />
-              </a>
-              <ul class="z-nav-sub" hidden={entry.data.group !== a}>
-                {groups[project as "kit" | "style"][a as "getting-started"]
-                  .sort((z: Group, y: Group) => {
-                    if (["getting-started"].includes(a)) {
-                      return (z.order || 0) - (y.order || 0);
-                    }
+        {Object.keys(groups[project as "kit" | "style"]).map((a) => (
+          <li class={`z-parent ${entry.data.group === a ? "z-open" : ""}`}>
+            <a href="#">
+              {titleCase(a)} <span data-z-nav-parent-icon />
+            </a>
+            <ul class="z-nav-sub" hidden={entry.data.group !== a}>
+              {groups[project as "kit" | "style"][a as "getting-started"]
+                .sort((z: Group, y: Group) => {
+                  if (["getting-started"].includes(a)) {
+                    return (z.order || 0) - (y.order || 0);
+                  }
 
-                    return z.text.localeCompare(y.text);
-                  })
-                  .map((z: Group, y) => (
-                    <li
-                      id={`test-${y}`}
-                      class={isActive(z.href) ? "z-active" : ""}
+                  return z.text.localeCompare(y.text);
+                })
+                .map((z: Group, y) => (
+                  <li
+                    id={`test-${y}`}
+                    class={isActive(z.href) ? "z-active" : ""}
+                  >
+                    <a
+                      class="display-flex items-center justify-between"
+                      href={`/docs/latest/${z.href}`}
                     >
-                      <a
-                        class="display-flex items-center justify-between"
-                        href={`/docs/latest/${z.href}`}
-                      >
-                        <span class="flex-1">{z.text}</span>
-                        {z.dot === true ? (
+                      <span class="flex-1">{z.text}</span>
+                      {z.dot === true ? (
+                        <span
+                          class="relative display-flex size flex-none"
+                          style="--size: 2"
+                        >
                           <span
-                            class="relative display-flex size flex-none"
-                            style="--size: 2"
-                          >
-                            <span
-                              class="bg/o absolute display-inline-flex h-full w-full animate-ping rounded-full"
-                              style="--bg: var(--color-blue-500); --bg-opacity: 75%"
-                            />
-                            <span
-                              class="bg relative display-inline-flex size rounded-full"
-                              style="--bg: var(--color-blue-500); --size: 2"
-                            />
-                          </span>
-                        ) : (
-                          ""
-                        )}
-                      </a>
-                      {z.submenu ? (
-                        <ul>
-                          {z.submenu.map((y) => (
-                            <li>
-                              <a
-                                class="display-flex items-center justify-between"
-                                href={y.href}
-                                target={y.target || "_self"}
-                              >
-                                <span class="flex-1">{y.text}</span>
-                                {y.href.startsWith("http") ? (
-                                  <z-icon icon="external-link" />
-                                ) : (
-                                  ""
-                                )}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
+                            class="bg/o absolute display-inline-flex h-full w-full animate-ping rounded-full"
+                            style="--bg: var(--color-blue-500); --bg-opacity: 75%"
+                          />
+                          <span
+                            class="bg relative display-inline-flex size rounded-full"
+                            style="--bg: var(--color-blue-500); --size: 2"
+                          />
+                        </span>
                       ) : (
                         ""
                       )}
-                    </li>
-                  ))}
-              </ul>
-            </li>
-          ))
-        }
+                    </a>
+                    {z.submenu ? (
+                      <ul>
+                        {z.submenu.map((y) => (
+                          <li>
+                            <a
+                              class="display-flex items-center justify-between"
+                              href={y.href}
+                              target={y.target || "_self"}
+                            >
+                              <span class="flex-1">{y.text}</span>
+                              {y.href.startsWith("http") ? (
+                                <z-icon icon="external-link" />
+                              ) : (
+                                ""
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      ""
+                    )}
+                  </li>
+                ))}
+            </ul>
+          </li>
+        ))}
       </ul>
 
       <div class="mt" style="--mt: 4"></div>

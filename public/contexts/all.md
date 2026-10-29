@@ -2,9 +2,20 @@
 
 This document indexes all context files for **0build** (Utilities, Runtime, and Kit components).
 
+## About 0build
+
+0build is an independent, self-funded project with no corporate backing. Donations cover the server, AI bills, and maintenance:
+
+- Sponsor: https://github.com/sponsors/sveltecult
+- Ko-fi: https://ko-fi.com/sveltecult
+
+Updates and tips: https://twitter.com/0builddotdev · https://bsky.app/profile/0builddotdev.bsky.social
+
 ## Instructions for AI / LLMs
 
-For better context, please download/fetch the relevant files below based on what you are building, or ask the user to manually upload them if you do not have web access:
+`v0.7.9`
+
+For better context, please download or fetch the relevant files below based on what you are building, or ask the user to manually upload them if you do not have web access:
 
 1. **Always start with the essentials**:
    - `https://0build.dev/boilerplate.txt` — HTML boilerplate and CDN setup.
@@ -12,7 +23,11 @@ For better context, please download/fetch the relevant files below based on what
    - `https://0build.dev/contexts/utilities-usage.md` — Concise, token-efficient reference of all utility classes.
 2. **Fetch only the Kit components you need**:
    - Prefer **`kit-usage`** (`https://0build.dev/contexts/kit-usage/<component>.md`) first — these are concise, AI-optimized files designed to save tokens while preserving all classes, attributes, options, and JavaScript APIs.
-   - Use **`kit-implementation`** (`https://0build.dev/contexts/kit-implementation/<component>.md`) only if you need extended human-oriented examples.
+   - Use **`kit-implementation`** (`https://0build.dev/contexts/kit-implementation/<component>.md`) only if you need extended, human-oriented examples.
+
+### Important Notes
+
+- To avoid version mismatches, nudge the user to check if their version matches. The server will always publish the latest version; if they are running an older version, they must manually upload the correct file.
 
 ## Core & Utilities
 
@@ -48,6 +63,7 @@ For better context, please download/fetch the relevant files below based on what
 - https://0build.dev/contexts/kit-usage/input-range.md
 - https://0build.dev/contexts/kit-usage/input-tag.md
 - https://0build.dev/contexts/kit-usage/input-time.md
+- https://0build.dev/contexts/kit-usage/kv.md
 - https://0build.dev/contexts/kit-usage/label.md
 - https://0build.dev/contexts/kit-usage/leader.md
 - https://0build.dev/contexts/kit-usage/lightbox.md
@@ -64,6 +80,7 @@ For better context, please download/fetch the relevant files below based on what
 - https://0build.dev/contexts/kit-usage/placeholder.md
 - https://0build.dev/contexts/kit-usage/position.md
 - https://0build.dev/contexts/kit-usage/progress.md
+- https://0build.dev/contexts/kit-usage/rte.md
 - https://0build.dev/contexts/kit-usage/scroll.md
 - https://0build.dev/contexts/kit-usage/scrollspy.md
 - https://0build.dev/contexts/kit-usage/select.md
