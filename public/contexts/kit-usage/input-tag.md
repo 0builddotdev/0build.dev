@@ -211,7 +211,7 @@ Add `disabled` to disable the input field and prevent tag editing or removal.
 Add `.z-form-danger` to the `cls` attribute to indicate an error state.
 
 ```html
-<z-input-tag cls="z-input-tag z-form-danger;" placeholder="Add a tag"></z-input-tag>
+<z-input-tag cls="z-input-tag z-form-danger" placeholder="Add a tag"></z-input-tag>
 ```
 
 ## Preventing layout shift

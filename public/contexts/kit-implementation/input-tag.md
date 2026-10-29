@@ -329,7 +329,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   </label>
   <div class="z-form-controls [min-h]" style="--min-h: 2.875rem">
     <z-input-tag
-      cls="z-input-tag z-form-danger;"
+      cls="z-input-tag z-form-danger"
       placeholder="Add a tag"
     ></z-input-tag>
   </div>
