@@ -3,8 +3,8 @@
 For better context, please download the following or ask the user to manually upload it:
 
 - https://0build.dev/boilerplate.txt
-- https://0build.dev/contexts/utilities-usage.md
-- https://0build.dev/contexts/runtime-implementation.md
+- https://0build.dev/contexts/0.7.x/utilities-usage.md
+- https://0build.dev/contexts/0.7.x/runtime-implementation.md
 
 ## Overview
 

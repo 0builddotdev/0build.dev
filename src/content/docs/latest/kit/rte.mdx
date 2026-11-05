@@ -8,7 +8,7 @@ meta:
   description: "A rich text editor component powered by TipTap, providing customizable formatting tools, form integration, and accessible content editing."
 keywords: "form,rte,editor,tiptap"
 webc: true
-context: https://0build.dev/contexts/kit-implementation/rte.md
+context: https://0build.dev/contexts/0.7.x/kit-implementation/rte.md
 dot: true
 ---
 
@@ -108,6 +108,14 @@ You can use the following snippet as a starting point:
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.4;
+}
+
+.z-rte .ProseMirror blockquote {
+  margin-block-start: calc(var(--z-global-line-height) * 1);
+  border-inline-start-width: 2px;
+  border-color: color-mix(in srgb, var(--z-border) 10%, transparent);
+  padding-inline-start: calc(var(--z-global-line-height) * 1);
+  font-style: italic;
 }
 ```
 

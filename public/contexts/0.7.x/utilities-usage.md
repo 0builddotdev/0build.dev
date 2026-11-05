@@ -2,8 +2,8 @@
 
 For better context, please download the following or ask the user to manually upload it:
 
-- https://0build.dev/contexts/utilities-introduction.md
-- https://0build.dev/contexts/runtime-implementation.md
+- https://0build.dev/contexts/0.7.x/utilities-introduction.md
+- https://0build.dev/contexts/0.7.x/runtime-implementation.md
 
 ## Layout
 

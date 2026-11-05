@@ -70,7 +70,7 @@ Adding the `data-reactive` attribute to `<select data-fn="data-source">` enables
 
 ```
 
-### Per-row configuration (`<option>` attributes)
+### Per-row configuration
 
 Each `<option>` inside `<select data-fn="data-source">` supports the following attributes for granular control over its row:
 

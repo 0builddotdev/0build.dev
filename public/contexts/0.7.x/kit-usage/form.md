@@ -13,6 +13,8 @@ Add one of the following classes to form controls inside a `<form>` element. Use
 | `.z-checkbox`      | Add this class to `<input type="checkbox">` elements to create checkboxes.      |
 | `.z-range`         | Add this class to `<input type="range">` elements to create range forms.        |
 | `.z-toggle-switch` | Add this class to `<input type="checkbox">` elements to create toggle switches. |
+| `.z-radio-card`    | Add this class to a `<label>` to create a radio button as a selectable card.    |
+| `.z-toggle-field`  | Add this class to a `<label>` to create a toggle switch row with a description. |
 
 ```html
 <form>
@@ -212,6 +214,108 @@ Use `.z-toggle-switch` with `.z-toggle-switch-primary` or `.z-toggle-switch-dang
 </div>
 ```
 
+## Radio card
+
+**Note:** Starting `v0.7.12`, the radio card component is available.
+
+Use a radio card to present a small set of mutually exclusive options as selectable cards. Add `.z-radio-card` to a `<label>` so the whole card is clickable, and place a `.z-radio` input inside it. Give every radio in the group the same `name`.
+
+| Class                       | Description                                                             |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `.z-radio-card`             | Add this class to a `<label>` element to define the card.               |
+| `.z-radio-card-control`     | Add this class to the element that wraps the radio input.               |
+| `.z-radio-card-body`        | Add this class to the element that wraps the label and the description. |
+| `.z-radio-card-label`       | Add this class to define the card title.                                |
+| `.z-radio-card-description` | Add this class to define the optional card description.                 |
+
+```html
+<fieldset class="z-fieldset">
+  <legend class="z-legend">Story type</legend>
+  <label class="z-radio-card">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="story-type" value="one-shot" checked />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">One-shot</div>
+      <div class="z-radio-card-description">A single, complete story</div>
+    </div>
+  </label>
+  <label class="z-radio-card">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="story-type" value="series" />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">Series</div>
+      <div class="z-radio-card-description">Written chapter by chapter</div>
+    </div>
+  </label>
+</fieldset>
+```
+
+- **Sizes:** add a size modifier (`.z-form-xsmall`, `.z-form-small`, `.z-form-medium`, `.z-form-large`) to `.z-radio-card`.
+- **Destructive:** add `.z-form-danger` to `.z-radio-card` to change the focus ring and the selected border to the danger color.
+- **Disabled:** add `disabled` to the radio input to dim the card and disable interaction.
+
+```html
+<label class="z-radio-card z-form-small z-form-danger">…</label>
+
+<label class="z-radio-card">
+  <div class="z-radio-card-control">
+    <input type="radio" class="z-radio" name="story-type" value="series" disabled />
+  </div>
+  <div class="z-radio-card-body">
+    <div class="z-radio-card-label">Series</div>
+  </div>
+</label>
+```
+
+**Note:** The `.z-radio` input is visible by default. If you hide it visually, use a screen-reader-only utility instead of `display: none` so it stays focusable and keyboard users still get the focus ring.
+
+## Toggle field
+
+**Note:** Starting `v0.7.12`, the toggle field component is available.
+
+Use a toggle field to pair a toggle switch with a title and an optional description, like a setting row. Add `.z-toggle-field` to a `<label>` so the whole row is clickable.
+
+| Class                         | Description                                                             |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `.z-toggle-field`             | Add this class to a `<label>` element to define the row.                |
+| `.z-toggle-field-body`        | Add this class to the element that wraps the label and the description. |
+| `.z-toggle-field-label`       | Add this class to define the row title.                                 |
+| `.z-toggle-field-description` | Add this class to define the optional description.                      |
+| `.z-toggle-field-control`     | Add this class to the element that wraps the toggle switch.             |
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="published-label">Publish now</div>
+    <div class="z-toggle-field-description" id="published-help">
+      Make your page live and accessible to everyone.
+    </div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input type="hidden" name="published" value="0" />
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      name="published"
+      type="checkbox"
+      value="1"
+      role="switch"
+      aria-labelledby="published-label"
+      aria-describedby="published-help"
+      checked
+    />
+  </div>
+</label>
+```
+
+- **Hidden input:** the hidden input before the checkbox ensures the field is always submitted, since an unchecked checkbox sends nothing.
+- **Without description:** remove the description element and the `aria-describedby` attribute. The switch stays aligned with the title.
+- **Disabled:** add `disabled` to the toggle switch to dim the title and description and disable interaction.
+- **Danger:** use `.z-toggle-switch-danger` on the switch for the danger style.
+
+**Note:** Don't put interactive content, such as a link, inside the description. Interactive elements inside a `<label>` behave inconsistently across browsers. In that case, use a regular `<label>` on the title only and place the description outside of it.
+
 ## Accessibility
 
 Set the appropriate WAI-ARIA roles, states, and properties:
@@ -221,3 +325,6 @@ Set the appropriate WAI-ARIA roles, states, and properties:
 ```html
 <input class="z-input" type="text" aria-label="..." />
 ```
+
+- Give every radio in a radio card group the same `name`, and wrap the group in a `<fieldset>` with a `<legend>` to describe it.
+- For a toggle field, set `aria-labelledby` on the switch to the title element so the accessible name stays short, and `aria-describedby` to the description element so it is announced separately. Add `role="switch"` to announce on/off instead of checked/unchecked.

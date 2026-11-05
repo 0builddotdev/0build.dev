@@ -10,17 +10,22 @@ tbc: false
 dot: true
 ---
 
-## October 26, 2026
+## November 5, 2026
 
-**v0.7.9**
+**v0.7.12**
 
 - Add [Rich Text Editor](/docs/latest/kit/rte) and [KV](/docs/latest/kit/kv) components.
+- Add [Radio Card](/docs/latest/kit/form#radio-card) and [Toggle Field](/docs/latest/kit/form#toggle-field) components.
 - Add [Rewriter](https://play.0build.dev/rewrite) to the ecosystem, allowing you to rewrite HTML into proper 0build syntax or convert it to shorthand (and vice versa).
-- Fix many bugs in the runtime engine and reduce the raw IIFE bundle size by `~45%`.
+- Overall cleaner IIFE builds, fix many bugs in the runtime engine and reduce the raw IIFE bundle size by `~45%`.
 - Upgrade Lucide from `^0.577.0` to `^1.61.0`. Lucide v1 removed all brand icons (such as `github`, `gitlab`, `slack`, `figma`, `facebook`, `instagram` and `linkedin`), so `z-icon` can no longer render them. Use a custom SVG or an alternative such as [Simple Icons](https://simpleicons.org/) instead. See [Lucide's migration guide](https://lucide.dev/guide/lucide/migration) for the full list.
-- Decouple `z-icon` and `z-chart` from the core components. If you don't use them, you no longer need the `window.zApexCharts = {};` and `window.zLucide = {};` placeholders, and the core components won't crash without them.
+- Fully decouple `z-icon` and `z-chart` from the core components. If you don't use them, you no longer need the `window.zApexCharts = {};` and `window.zLucide = {};` placeholders, and the core components won't crash without them.
 
 These are significant internal changes. Apart from the removed brand icons, we don't expect any breaking changes, but if you find one, please report it on [GitHub](https://github.com/0builddotdev/0build/issues).
+
+### Important note
+
+Context files are now versioned. Your LLM companion might encounter a 404 error when reaching for context files. This is deliberate because we won't know which version you are using. If you are using an older version, make sure to use the route `http://0build.dev/contexts/0.6.x/**/*.md`.
 
 ## October 23, 2026
 
@@ -30,7 +35,7 @@ These are significant internal changes. Apart from the removed brand icons, we d
 
 ## October 20, 2026
 
-- Added [`all.md`](/contexts/all.md) and `kit-usage` context files for token-efficient LLM crawling and AI-assisted workflows.
+- Added [`all.md`](/contexts/0.6.x/all.md) and `kit-usage` context files for token-efficient LLM crawling and AI-assisted workflows.
 
 ## September 13, 2026
 
