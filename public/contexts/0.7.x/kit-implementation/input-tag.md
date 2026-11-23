@@ -94,6 +94,16 @@ There are several ways to capture values from the `<z-input-tag>` component. The
 <z-input-tag name="tags"></z-input-tag>
 ```
 
+To use `<z-input-tag>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its generated hidden input fields.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-tag name="tags" form="my-form"></z-input-tag>
+```
+
 ## Prepopulating values
 
 To prepopulate the Input Tag component with existing values, simply pass the `value` attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data.
@@ -349,7 +359,7 @@ When loading Web Components, a brief delay may cause a flash of unstyled content
 </div>
 ```
 
-Please note that we used `min-h-*` because component might grow in height depending on the number of tags.
+Please note that we used `[min-h]` because component might grow in height depending on the number of tags.
 
 ## Attributes
 
@@ -363,6 +373,7 @@ Please note that we used `min-h-*` because component might grow in height depend
 | `allow-duplicates`       | Boolean | false   | Allows duplicate tags when enabled.                                               |
 | `max-tags`               | Number  | 0       | Maximum number of tags allowed (0 = unlimited).                                   |
 | `name`                   | String  |         | Name attribute for hidden input fields (automatically appends []).                |
+| `form`                   | String  |         | Associates the hidden input fields with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false   | Disables input field and prevents tag editing/removal.                            |
 | `placeholder`            | String  |         | Placeholder text for input field (overrides i18n default).                        |
 | `value`                  | String  |         | Comma-separated list of tags to prepopulate.                                      |

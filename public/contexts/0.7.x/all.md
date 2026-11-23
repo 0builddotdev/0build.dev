@@ -13,7 +13,7 @@ Updates and tips: https://twitter.com/0builddotdev · https://bsky.app/profile/0
 
 ## Instructions for AI / LLMs
 
-`v0.7.9`
+`v0.7.16`
 
 For better context, please download or fetch the relevant files below based on what you are building, or ask the user to manually upload them if you do not have web access:
 
@@ -129,6 +129,7 @@ For better context, please download or fetch the relevant files below based on w
 - https://0build.dev/contexts/0.7.x/kit-implementation/input-range.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/input-tag.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/input-time.md
+- https://0build.dev/contexts/0.7.x/kit-implementation/javascript.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/label.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/leader.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/lightbox.md
@@ -166,3 +167,4 @@ For better context, please download or fetch the relevant files below based on w
 - https://0build.dev/contexts/0.7.x/kit-implementation/transition.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/typography.md
 - https://0build.dev/contexts/0.7.x/kit-implementation/video.md
+- https://0build.dev/contexts/0.7.x/kit-implementation/web-components.md

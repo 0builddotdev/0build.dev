@@ -15,7 +15,7 @@ The Accordion component consists of a parent container with the `data-z-accordio
   <li class="z-open">
     <a class="z-accordion-title" href>
       <span>Item 1</span>
-      <span class="z-accordion-icon size-4">
+      <span class="z-accordion-icon size" style="--size: 4">
         <z-icon icon="chevron-down"></z-icon>
       </span>
     </a>
@@ -26,7 +26,7 @@ The Accordion component consists of a parent container with the `data-z-accordio
   <li>
     <a class="z-accordion-title" href>
       <span>Item 2</span>
-      <span class="z-accordion-icon size-4">
+      <span class="z-accordion-icon size" style="--size: 4">
         <z-icon icon="chevron-down"></z-icon>
       </span>
     </a>

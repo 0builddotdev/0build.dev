@@ -23,8 +23,8 @@ To apply this component, add one of the `.z-position-*` classes to a block eleme
 <div class="z-margin z-inline">
   <img src="/images/photo.jpg" width="1800" height="1200" alt="" />
 
-  <div class="z-position-top bg-white/80 p-4 text-center">Top</div>
-  <div class="z-position-bottom bg-white/80 p-4 text-center">Bottom</div>
+  <div class="z-position-top bg/o p text-center" style="--bg: var(--color-white); --bg-o: 80%; --p: 4">Top</div>
+  <div class="z-position-bottom bg/o p text-center" style="--bg: var(--color-white); --bg-o: 80%; --p: 4">Bottom</div>
   <div
     class="z-position-left display-flex items-center bg/o p"
     style="--bg: var(--color-white); --bg-o: 80%; --p: 4"
@@ -194,7 +194,7 @@ instead.
 ```
 
 ```html
-<div class="mx-auto w-3/4">
+<div class="mx-auto [w]" style="--w: 75%">
   <div class="z-inline">
     <img src="/images/photo.jpg" width="1800" height="1200" alt="" />
 

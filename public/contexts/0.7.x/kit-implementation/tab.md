@@ -12,9 +12,9 @@ The Tab component consists of clickable tabs, that are aligned side by side in a
 
 ```html
 <ul data-z-tab>
-  <li class="z-active"><a class="px-4 pb-3 pt-2" href=""></a></li>
-  <li><a class="px-4 pb-3 pt-2" href=""></a></li>
-  <li class="z-disabled"><a class="px-4 pb-3 pt-2">Disabled</a></li>
+  <li class="z-active"><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href=""></a></li>
+  <li><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href=""></a></li>
+  <li class="z-disabled"><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2">Disabled</a></li>
 </ul>
 ```
 
@@ -76,7 +76,7 @@ When using the vertical alignment, you will usually create a grid to apply the l
 <div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
   <div>
     <ul class="z-tab z-tab-left flex-col">
-      <li class="z-active"><a class="py-2" href="#">Left</a></li>
+      <li class="z-active"><a class="py" style="--py: 2" href="#">Left</a></li>
       <li><a class="py" style="--py: 2" href="#">Item</a></li>
       <li><a class="py" style="--py: 2" href="#">Item</a></li>
     </ul>
@@ -157,7 +157,7 @@ Tabs can be used to trigger a dropdown menu from the [Dropdown component](/docs/
 <ul data-z-tab>
   <li>
     <!-- This is the menu item toggling the dropdown -->
-    <a class="px-4 pb-3 pt-2" href=""></a>
+    <a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href=""></a>
 
     <!-- This is the dropdown -->
     <div data-z-dropdown="mode: click">

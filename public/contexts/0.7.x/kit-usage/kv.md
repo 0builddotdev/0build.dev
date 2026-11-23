@@ -44,7 +44,7 @@ Child `<option>` elements define initial rows. Adding `data-reactive` to `<selec
 - `data-value-placeholder` | `data-placeholder-value`, `data-placeholder` : `string` — Row value placeholder override.
 
 ## Icons (`<template data-fn="icons">` or global `<template id="z-icons">`)
-Slots render empty by default. Supply `<svg data-key="<key>">`:
+Slots render empty by default (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults). Supply `<svg data-key="<key>">`:
 - `plus` -> `add-button`
 - `wand` -> `random-button`
 - `eye` -> `toggle-button` (when masked)

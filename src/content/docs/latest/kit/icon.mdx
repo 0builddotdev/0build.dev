@@ -55,45 +55,7 @@ Icons without labels or the decorative attribute are accessible but don't have s
 
 ## Internationalization
 
-The Icon component supports internationalization for icon labels through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or script tag)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Label attribute value**
-
-### Using the i18n attribute
-
-```html
-<z-icon icon="home" i18n='{"label": "Página de inicio"}'> </z-icon>
-```
-
-### Using a configuration script
-
-```html
-<z-icon icon="home">
-  <script type="application/json" data-fn="config">
-    {
-      "i18n": {
-        "label": "Page d'accueil"
-      }
-    }
-  </script>
-</z-icon>
-```
-
-### Using global i18n
-
-Place this in your document `<head>` or before any icon components:
-
-```html
-<script id="z-i18n" type="application/json">
-  {
-    "z-icon": {
-      "label": "Startseite"
-    }
-  }
-</script>
-```
+The Icon component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-icon"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n option
 
@@ -101,21 +63,9 @@ Place this in your document `<head>` or before any icon components:
 | ------- | ------- | ---------------------------------------------------- |
 | `label` |         | Accessible label for the icon (used with role="img") |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Icon component supports custom CSS classes through the `cls` attribute.
-
-### Using simple string format
-
-```html
-<z-icon icon="home" cls="icon-primary"></z-icon>
-```
-
-### Using JSON object format
-
-```html
-<z-icon icon="home" cls='{"svg": "icon-large icon-primary"}'> </z-icon>
-```
+Customize the SVG element's classes with `cls` and inline styles with `stl` (simple string format targets `svg`, and `stl` supports the same target). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls target
 
@@ -123,26 +73,12 @@ The Icon component supports custom CSS classes through the `cls` attribute.
 | ------ | ---------------------- |
 | `svg`  | The SVG element itself |
 
-## Custom inline styles
-
-The Icon component supports custom inline styles through the `stl` attribute.
-
-### Example
-
-```html
-<z-icon
-  icon="home"
-  stl='{"svg": "margin-right: 0.5rem; vertical-align: middle;"}'
->
-</z-icon>
-```
-
 ## Preventing layout shift
 
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+To avoid a flash of unstyled content while the component hydrates, reserve space on the parent element (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
-<div class="size-4">
+<div class="size" style="--size: 4">
   <z-icon icon="smile"></z-icon>
 </div>
 ```

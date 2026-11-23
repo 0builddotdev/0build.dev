@@ -26,6 +26,16 @@ Add the `name` attribute to automatically generate a hidden input field for form
 <z-input-range name="range"></z-input-range>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden input(s) with an external `<form>` in both single and `multiple` modes when placing `<z-input-range>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-range name="range" form="my-form"></z-input-range>
+```
+
 ## Prepopulating values
 
 Pass initial value(s) via the `value` attribute.
@@ -283,6 +293,7 @@ Supports the same targets as `cls` (see [Available cls targets](#available-cls-t
 | `label-position`         | String         | top     | Position of the label relative to knob: `top` or `bottom`                        |
 | `aria-label`             | String         |         | Custom ARIA label for the component (overrides i18n default)                     |
 | `name`                   | String         |         | Name attribute for hidden input(s), enabling form submission                     |
+| `form`                   | String         |         | Associates hidden input(s) with an external `<form>` by its `id`, allowing placement outside `<form>` |
 | `disabled`               | Boolean        | false   | Disables the entire component, preventing user interaction                       |
 | `required`               | Boolean        | false   | Marks the input as required for form validation                                  |
 | `value`                  | String         |         | Pre-set value (single) or comma-separated values (multiple mode)                 |

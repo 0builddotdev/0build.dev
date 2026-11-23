@@ -16,6 +16,16 @@ Add the `name` attribute to automatically generate a hidden input field for form
 <z-input-time name="time"></z-input-time>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden `<input>` with an external `<form>` when placing `<z-input-time>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-time name="time" form="my-form"></z-input-time>
+```
+
 ## Prepopulating values
 
 Pass a 24-hour time string (`HH:MM`) via `value`, or add the `now` attribute to default to the current time.
@@ -248,6 +258,7 @@ Supports the same targets as `cls` (see [Available cls targets](#available-cls-t
 | `min`                    | String  |         | Minimum allowed time in HH:MM format.                                                        |
 | `max`                    | String  |         | Maximum allowed time in HH:MM format.                                                        |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission.                         |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing placement outside `<form>`. |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only.                            |
 | `required`               | Boolean | false   | Marks the time input as required for form validation.                                        |
 | `value`                  | String  |         | Pre-populated time value in 24-hour format (HH:MM).                                          |

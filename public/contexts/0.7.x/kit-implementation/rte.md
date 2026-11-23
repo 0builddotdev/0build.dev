@@ -215,13 +215,43 @@ When a `name` attribute is provided, the component automatically renders and syn
 
 The form will receive the serialized HTML string under the `blog_content` field name.
 
+To place `<z-rte>` outside a `<form>` tag, pass the `form` attribute with the target form's `id`. The component forwards `form` onto its hidden `<input type="hidden">` element.
+
+```html
+<form id="my-form" method="POST" action="/save">
+  <button type="submit">Publish</button>
+</form>
+
+<z-rte name="blog_content" form="my-form" placeholder="Write your blog post..."></z-rte>
+```
+
 ## Word counter
 
 A live word counter is displayed in the footer of the editor, updating automatically as users type and using localized singular or plural labels based on the current word count.
 
 ## Icon
 
-This component allows you to customize toolbar icons through the `<template data-fn="icons">` system using the icon keys listed in the [Available toolbar items](#available-toolbar-items) table:
+This component allows you to customize toolbar icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults) using the icon keys listed in the [Available toolbar items](#available-toolbar-items) table:
+
+```html
+<template id="z-icons">
+  <svg data-key="bold" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+    <path d="..." />
+  </svg>
+  <svg data-key="italic" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+    <path d="..." />
+  </svg>
+</template>
+
+<z-rte toolbar="bold, italic" placeholder="Start writing...">
+  <!-- Local override for specific icon keys -->
+  <template data-fn="icons">
+    <svg data-key="text-quote" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+      <path d="..." />
+    </svg>
+  </template>
+</z-rte>
+```
 
 ## Internationalization
 
@@ -303,7 +333,7 @@ The Rich Text Editor component supports custom CSS classes through the `cls` att
 Apply a class to the default element (`editor`):
 
 ```html
-<z-rte cls="prose min-h-48"></z-rte>
+<z-rte cls="custom-editor"></z-rte>
 ```
 
 ### Using JSON object format
@@ -319,8 +349,8 @@ Target specific elements within the editor:
     "toolbar-group": "z-rte-toolbar-group",
     "button": "z-button z-button-ghost z-button-icon z-button-sm",
     "body": "z-rte-body",
-    "editor": "prose max-w-none min-h-40",
-    "footer": "z-rte-footer text-muted"
+    "editor": "custom-editor",
+    "footer": "z-rte-footer custom-footer"
   }'
 ></z-rte>
 ```
@@ -333,7 +363,7 @@ Target specific elements within the editor:
     {
       "cls": {
         "button": "z-button z-button-ghost z-button-icon z-button-sm",
-        "editor": "prose max-w-none min-h-40"
+        "editor": "custom-editor"
       }
     }
   </script>
@@ -429,6 +459,7 @@ The following attributes are available for this component:
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `name` | String | `""` | Form field name for the hidden `<input type="hidden">` element. |
+| `form` | String | `""` | Associates the hidden `<input type="hidden">` element with an external `<form>` by `id`. |
 | `placeholder` | String | `""` | Placeholder text displayed when the editor is empty. |
 | `disabled` | Boolean | `false` | Disables the editor and toolbar buttons, preventing content editing. |
 | `required` | Boolean | `false` | Marks the editor as required (`aria-required="true"`). |

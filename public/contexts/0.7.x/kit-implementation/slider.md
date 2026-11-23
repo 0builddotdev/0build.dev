@@ -1343,7 +1343,7 @@ The next example defines different in and out animations. The content slides in 
 ```html
 <div class="z-visible-toggle z-position-relative" tabindex="-1" data-z-slider>
   <div class="z-slider-items ml" style="--ml: -4">
-    <div class="w-4/5 pl-4">
+    <div class="[w] pl" style="--w: 80%; --pl: 4">
       <div class="">
         <img src="/images/photo.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1357,7 +1357,7 @@ The next example defines different in and out animations. The content slides in 
         </div>
       </div>
     </div>
-    <div class="w-4/5 pl-4">
+    <div class="[w] pl" style="--w: 80%; --pl: 4">
       <div class="">
         <img src="/images/dark.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1371,7 +1371,7 @@ The next example defines different in and out animations. The content slides in 
         </div>
       </div>
     </div>
-    <div class="w-4/5 pl-4">
+    <div class="[w] pl" style="--w: 80%; --pl: 4">
       <div class="">
         <img src="/images/light.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1385,7 +1385,7 @@ The next example defines different in and out animations. The content slides in 
         </div>
       </div>
     </div>
-    <div class="w-4/5 pl-4">
+    <div class="[w] pl" style="--w: 80%; --pl: 4">
       <div class="">
         <img src="/images/photo2.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1399,7 +1399,7 @@ The next example defines different in and out animations. The content slides in 
         </div>
       </div>
     </div>
-    <div class="w-4/5 pl-4">
+    <div class="[w] pl" style="--w: 80%; --pl: 4">
       <div class="">
         <img src="/images/photo3.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1456,7 +1456,7 @@ Add `clsActivated: z-transition-active` to the attribute to trigger transition c
   data-z-slider="clsActivated: z-transition-active; center: true"
 >
   <div class="z-slider-items ml" style="--ml: -4">
-    <div class="w-3/4 pl-4">
+    <div class="[w] pl" style="--w: 75%; --pl: 4">
       <div class="relative">
         <img src="/images/photo.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1475,7 +1475,7 @@ Add `clsActivated: z-transition-active` to the attribute to trigger transition c
         </div>
       </div>
     </div>
-    <div class="w-3/4 pl-4">
+    <div class="[w] pl" style="--w: 75%; --pl: 4">
       <div class="relative">
         <img src="/images/dark.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1494,7 +1494,7 @@ Add `clsActivated: z-transition-active` to the attribute to trigger transition c
         </div>
       </div>
     </div>
-    <div class="w-3/4 pl-4">
+    <div class="[w] pl" style="--w: 75%; --pl: 4">
       <div class="relative">
         <img src="/images/light.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1513,7 +1513,7 @@ Add `clsActivated: z-transition-active` to the attribute to trigger transition c
         </div>
       </div>
     </div>
-    <div class="w-3/4 pl-4">
+    <div class="[w] pl" style="--w: 75%; --pl: 4">
       <div class="relative">
         <img src="/images/photo2.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1532,7 +1532,7 @@ Add `clsActivated: z-transition-active` to the attribute to trigger transition c
         </div>
       </div>
     </div>
-    <div class="w-3/4 pl-4">
+    <div class="[w] pl" style="--w: 75%; --pl: 4">
       <div class="relative">
         <img src="/images/photo3.jpg" width="1800" height="1200" alt="" />
         <div
@@ -1590,7 +1590,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
 ```html
 <div z-slider>
   <div class="z-slider-items">
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider1.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1601,7 +1601,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider2.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1612,7 +1612,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider3.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1623,7 +1623,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider4.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1634,7 +1634,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider5.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1645,7 +1645,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider1.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1656,7 +1656,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider2.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1667,7 +1667,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider3.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1678,7 +1678,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider4.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1
@@ -1689,7 +1689,7 @@ To toggle transitions on hover, use the `.z-transition-toggle` class from the [T
         </h1>
       </div>
     </div>
-    <div class="z-transition-toggle w-1/2 sm:w-1/3 md:w-1/4" tabindex="0">
+    <div class="z-transition-toggle [w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%" tabindex="0">
       <img src="/images/slider5.jpg" width="400" height="600" alt="" />
       <div class="z-panel z-position-center">
         <h1

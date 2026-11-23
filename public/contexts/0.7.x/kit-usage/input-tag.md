@@ -27,6 +27,16 @@ Add the `name` attribute to automatically generate hidden input fields for form 
 <z-input-tag name="tags"></z-input-tag>
 ```
 
+Pass `form="<id>"` to associate the generated hidden input fields with an external `<form>` when placing `<z-input-tag>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-tag name="tags" form="my-form"></z-input-tag>
+```
+
 ## Prepopulating values
 
 Pass a comma-separated list of tags to the `value` attribute.
@@ -236,6 +246,7 @@ Set a predefined `min-height` on the parent element (since the component may gro
 | `allow-duplicates`       | Boolean | false   | Allows duplicate tags when enabled.                                               |
 | `max-tags`               | Number  | 0       | Maximum number of tags allowed (0 = unlimited).                                   |
 | `name`                   | String  |         | Name attribute for hidden input fields (automatically appends []).                |
+| `form`                   | String  |         | Associates hidden input fields with an external `<form>` by its `id`, allowing placement outside `<form>`. |
 | `disabled`               | Boolean | false   | Disables input field and prevents tag editing/removal.                            |
 | `placeholder`            | String  |         | Placeholder text for input field (overrides i18n default).                        |
 | `value`                  | String  |         | Comma-separated list of tags to prepopulate.                                      |

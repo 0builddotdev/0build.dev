@@ -35,6 +35,21 @@ Add a `name` attribute to `<z-select>` to automatically generate a hidden input 
 </z-select>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden input(s) with an external `<form>` when placing `<z-select>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-select name="option" form="my-form">
+  <select data-fn="data-source" hidden>
+    <option value="option1">Option 1</option>
+    <option value="option2">Option 2</option>
+  </select>
+</z-select>
+```
+
 **Note:** If an `<option>` has no `value` attribute, its text content is used as the value.
 
 ## Size modifiers
@@ -245,7 +260,7 @@ Add the `disabled` attribute to `<z-select>` to disable the entire component.
 
 ## Icon
 
-Customize icons using `<template data-fn="icons">` with keyed `<svg data-key="...">` elements:
+Customize icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults) with keyed `<svg data-key="...">` elements:
 
 ```html
 <z-select
@@ -261,6 +276,22 @@ Customize icons using `<template data-fn="icons">` with keyed `<svg data-key="..
   </select>
 </z-select>
 ```
+
+Global icons example:
+
+```html
+<template id="z-icons">
+  <svg data-key="chevrons-up-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+</template>
+```
+
+### Available icon keys
+
+| Key                | Description                                                  |
+| ------------------ | ------------------------------------------------------------ |
+| `chevrons-up-down` | Trigger button indicator icon                                |
+| `check`            | Checkmark icon displayed next to selected options            |
+| `search`           | Search icon displayed inside the search input (`searchable`) |
 
 ### Options icon
 
@@ -554,6 +585,7 @@ The following attributes are available for this component:
 | `multiple`               | Boolean | false   | Enables multi-select mode                                                        |
 | `icon`                   | String  |         | Custom icon/text displayed in the button                                         |
 | `name`                   | String  |         | Name attribute for hidden input(s), enabling form submission                     |
+| `form`                   | String  |         | Associates hidden input(s) with an external `<form>` by its `id`, allowing placement outside `<form>` |
 | `disabled`               | Boolean | false   | Disables the entire component, preventing user interaction                       |
 | `required`               | Boolean | false   | Marks the select as required for form validation                                 |
 | `placeholder`            | String  |         | Custom placeholder text when no option is selected                               |

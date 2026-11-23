@@ -72,7 +72,7 @@ zUIkit.notification("...", { pos: "top-right" });
 | `bottom-right`  | `zUIkit.notification("...", {pos: 'bottom-right'})`  |
 
 ```html
-<div class="flex flex-wrap gap-2">
+<div class="display-flex flex-wrap gap" style="--gap: 2">
   <button
     class="z-button z-button-default"
     type="button"

@@ -132,7 +132,7 @@ You can also divide a card into header and footer — around the default body. J
 <div class="z-card max-w-sm">
   <div class="z-card-header">
     <h3 class="z-card-title">Create project</h3>
-    <p class="mt text-muted-foreground" style="--mt: 2">
+    <p class="mt color" style="--mt: 2; --color: var(--z-muted-f)">
       Deploy your new project in one-click.
     </p>
   </div>

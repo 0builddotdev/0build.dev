@@ -203,12 +203,12 @@ Create form help text with `.z-form-help` and associate it with the control usin
 Use `.z-toggle-switch` with `.z-toggle-switch-primary` or `.z-toggle-switch-danger` on `<input type="checkbox">` for a CSS-only toggle switch.
 
 ```html
-<div class="flex items-center space-x" style="--space-x: 2">
+<div class="display-flex items-center space-x" style="--space-x: 2">
   <input class="z-toggle-switch z-toggle-switch-primary" id="toggle-switch" type="checkbox" />
   <label class="z-form-label" for="toggle-switch">Toggle me</label>
 </div>
 
-<div class="flex items-center space-x" style="--space-x: 2">
+<div class="display-flex items-center space-x" style="--space-x: 2">
   <input class="z-toggle-switch z-toggle-switch-danger" checked id="toggle-danger" type="checkbox" />
   <label class="z-form-label" for="toggle-danger">Danger</label>
 </div>

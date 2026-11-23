@@ -74,7 +74,8 @@ Add the `data-z-close` attribute from the [Close component](/docs/latest/kit/clo
 <div>
   <div class="z-modal-dialog">
     <button
-      class="z-modal-close absolute right-4 top-4"
+      class="z-modal-close absolute right top"
+      style="--right: 4; --top: 4"
       type="button"
       data-z-close
     ></button>
@@ -161,7 +162,8 @@ To divide the modal into different content sections, use the following classes.
 <div class="z-modal" data-z-modal>
   <div class="z-modal-dialog">
     <button
-      class="z-modal-close absolute right-4 top-4"
+      class="z-modal-close absolute right top"
+      style="--right: 4; --top: 4"
       type="button"
       data-z-close
     ></button>
@@ -468,8 +470,8 @@ stopped when the modal is closed.
 <div id="modal-media-image" class="z-flex-top" data-z-modal>
   <div class="z-modal-dialog z-margin-auto-vertical w-auto">
     <button
-      class="z-modal-close absolute right top text-white"
-      style="--right: -4; --top: -4"
+      class="z-modal-close absolute right top color"
+      style="--right: -4; --top: -4; --color: var(--color-white)"
       type="button"
       data-z-close
     ></button>
@@ -718,7 +720,7 @@ const el = modal.$el; // The modal element
 ```
 
 ```html
-<div class="flex flex-wrap gap-2">
+<div class="display-flex flex-wrap gap" style="--gap: 2">
   <a id="js-modal-dialog" class="z-button z-button-default" href="#">Dialog</a>
 
   <a id="js-modal-alert" class="z-button z-button-default" href="#">Alert</a>

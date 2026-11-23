@@ -12,7 +12,7 @@ Typically, classes from the [Animation component](/docs/latest/kit/animation) ar
 
 ```html
 <div
-  class="display-grid grid-cols-1 gap sm:grid-cols"
+  class="display-grid grid-cols gap sm:grid-cols"
   style="--grid-cols: 1; --gap: 4; --sm-grid-cols: 2"
 >
   <div>

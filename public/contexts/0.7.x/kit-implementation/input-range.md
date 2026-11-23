@@ -37,6 +37,16 @@ values on the server side.
 <z-input-range name="range"></z-input-range>
 ```
 
+To use `<z-input-range>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden input(s) in both single and dual-knob (`multiple`) modes.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-range name="range" form="my-form"></z-input-range>
+```
+
 ## Prepopulating values
 
 Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML. This is particularly useful when you need to display existing data that users can adjust or confirm.
@@ -340,6 +350,7 @@ The following attributes are available for this component:
 | `label-position`         | String         | top     | Position of the label relative to knob: `top` or `bottom`                        |
 | `aria-label`             | String         |         | Custom ARIA label for the component (overrides i18n default)                     |
 | `name`                   | String         |         | Name attribute for hidden input(s), enabling form submission                     |
+| `form`                   | String         |         | Associates hidden input(s) with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag |
 | `disabled`               | Boolean        | false   | Disables the entire component, preventing user interaction                       |
 | `required`               | Boolean        | false   | Marks the input as required for form validation                                  |
 | `value`                  | String         |         | Pre-set value (single) or comma-separated values (multiple mode)                 |

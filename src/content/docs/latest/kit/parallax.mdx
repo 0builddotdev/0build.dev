@@ -41,7 +41,7 @@ Set one of the options to create an animation stop. The property is animated fro
 
 
 ```html
-<div data-z-parallax="bgy: -200">…</div>
+<div data-z-parallax="bgy: -200">...</div>
 ```
 
 <Snippet project="kit" component="parallax.basic" />
@@ -51,7 +51,7 @@ Set one of the options to create an animation stop. The property is animated fro
 To set a custom start value, create another animation stop by using two values separated by a comma.
 
 ```html
-<div data-z-parallax="opacity: 0,1">…</div>
+<div data-z-parallax="opacity: 0,1">...</div>
 ```
 
 <Snippet project="kit" component="parallax.start_stop" />
@@ -61,7 +61,7 @@ To set a custom start value, create another animation stop by using two values s
 To better control the property animation, you can set intermediate stops along the animation sequence. Just use a comma-separated list of values. The animation will be equally distributed between the stops.
 
 ```html
-<div data-z-parallax="x: 0,50,150">…</div>
+<div data-z-parallax="x: 0,50,150">...</div>
 ```
 
 <Snippet project="kit" component="parallax.multiple_stops" />
@@ -71,7 +71,7 @@ To better control the property animation, you can set intermediate stops along t
 Set an optional stop position to specify the percentage along the animation sequence when the stop occurs.
 
 ```html
-<div data-z-parallax="x: 0,50 10%,150 50%">…</div>
+<div data-z-parallax="x: 0,50 10%,150 50%">...</div>
 ```
 
 <Snippet project="kit" component="parallax.stop_positions" />
@@ -82,7 +82,7 @@ Different parallax animations can easily be nested.
 
 ```html
 <div data-z-parallax="bgx: -50">
-    <div data-z-parallax="x: -100, 100">…</div>
+    <div data-z-parallax="x: -100, 100">...</div>
 </div>
 ```
 
@@ -94,7 +94,7 @@ The animation starts and stops depending on the element position in the viewport
 
 ```html
 <div id="target">
-    <div data-z-parallax="target: #target">…</div>
+    <div data-z-parallax="target: #target">...</div>
 </div>
 ```
 
@@ -105,9 +105,9 @@ The animation starts and stops depending on the element position in the viewport
 To adjust the animation duration, set the `start` and `end` options. The `start` option defines when the animation starts. The default value of `0` means that the target's top border and viewport's bottom border intersect. The `end` option defines when the animation ends. The default value of `0` means that the target's bottom border and the viewport's top border intersect. Values can be set in any dimension unit, namely `vh`, `%` and `px`. The `%` unit relates to the target's height. Both options allow basic mathematics operands, `+` and `-`.
 
 ```html
-<div data-z-parallax="start: 100%; end: 100%;">…</div>
-<div data-z-parallax="start: 30vh; end: 30vh;">…</div>
-<div data-z-parallax="start: 100% + 100; end: 100% + 100;">…</div>
+<div data-z-parallax="start: 100%; end: 100%;">...</div>
+<div data-z-parallax="start: 30vh; end: 30vh;">...</div>
+<div data-z-parallax="start: 100% + 100; end: 100% + 100;">...</div>
 ```
 
 <Snippet project="kit" component="parallax.start_end" />
@@ -123,7 +123,7 @@ To adjust the easing of the animation, add the `easing` option. `0` transitions 
 The transition from one color to another, for example for borders, backgrounds or text colors. Define colors using `rgb()` definitions, color keywords or hex values.
 
 ```html
-<div data-z-parallax="border-color: #00f,#f00">…</div>
+<div data-z-parallax="border-color: #00f,#f00">...</div>
 ```
 
 <Snippet project="kit" component="parallax.colors" />
@@ -133,7 +133,7 @@ The transition from one color to another, for example for borders, backgrounds o
 CSS filters are an easy way to add graphical effects to any element on your page. While they are still an experimental feature for [some browsers](https://caniuse.com/filter), you can safely use them as long as your usability does not suffer. Using the Parallax component, you can dynamically change the amount of a filter on your element.
 
 ```html
-<div data-z-parallax="blur: 10; sepia: 100;">…</div>
+<div data-z-parallax="blur: 10; sepia: 100;">...</div>
 ```
 
 <Snippet project="kit" component="parallax.filters" />

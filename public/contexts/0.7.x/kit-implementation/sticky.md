@@ -359,7 +359,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Sticky 2</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Sticky 2</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -371,7 +371,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Sticky 3</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Sticky 3</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -383,7 +383,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Sticky 4</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Sticky 4</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -395,7 +395,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Sticky 5</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Sticky 5</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -422,7 +422,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 2</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 2</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -434,7 +434,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 3</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 3</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -446,7 +446,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 4</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 4</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -458,7 +458,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 5</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 5</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -470,7 +470,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 6</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 6</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -482,7 +482,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 7</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 7</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -494,7 +494,7 @@ Sticky content that is larger than the viewport will scroll down and stick to th
         mollit anim id est laborum.
       </p>
 
-      <h3 class="z-h3 mt-4">Headline 8</h3>
+      <h3 class="z-h3 mt" style="--mt: 4">Headline 8</h3>
 
       <p class="z-paragraph">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod

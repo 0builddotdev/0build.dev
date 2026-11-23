@@ -132,6 +132,16 @@ Add a `name` attribute to automatically generate a hidden input field for form s
 <z-calendar name="calendar"></z-calendar>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden `<input>` with an external `<form>` when placing `<z-calendar>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-calendar name="calendar" form="my-form"></z-calendar>
+```
+
 ## Internationalization
 
 Priority order (highest to lowest):
@@ -317,7 +327,14 @@ Supports the same targets as `cls` (see [Available cls targets](#available-cls-t
 
 ## Custom icons
 
-Override navigation icons using `<template data-fn="icons">`:
+Override navigation icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults):
+
+```html
+<template id="z-icons">
+  <svg data-key="chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="..." /></svg>
+  <svg data-key="chevron-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="..." /></svg>
+</template>
+```
 
 ```html
 <z-calendar>
@@ -330,10 +347,11 @@ Override navigation icons using `<template data-fn="icons">`:
 
 ### Available icon keys
 
-| Key             | Description                 |
-| --------------- | --------------------------- |
-| `chevron-left`  | Left navigation arrow icon  |
-| `chevron-right` | Right navigation arrow icon |
+| Key             | Description                                                 |
+| --------------- | ----------------------------------------------------------- |
+| `chevron-left`  | Left navigation arrow icon                                  |
+| `chevron-right` | Right navigation arrow icon                                 |
+| `calendar`      | Calendar icon (used in parent components like `input-date`) |
 
 ## Attributes
 
@@ -351,6 +369,7 @@ Override navigation icons using `<template data-fn="icons">`:
 | `weekday-format`         | String  | short        | Format for weekday labels: `long`, `short`, or `narrow`.                                     |
 | `lang`                   | String  | en-us        | Locale string for date formatting (e.g., "en-US", "fr-FR", "de-DE").                         |
 | `name`                   | String  |              | Name attribute for the hidden input field, enabling form submission.                         |
+| `form`                   | String  |              | Associates the hidden input field with an external `<form>` by its `id`, allowing placement outside `<form>`. |
 | `disabled`               | Boolean | false        | Disables the entire calendar, preventing user interaction.                                   |
 | `required`               | Boolean | false        | Marks the calendar as required for form validation.                                          |
 | `placeholder`            | String  |              | Placeholder text (used in parent components like input-date).                                |

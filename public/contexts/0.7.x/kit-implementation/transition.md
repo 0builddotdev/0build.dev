@@ -20,8 +20,8 @@ To toggle a transition on hover or focus, add the `.z-transition-toggle` class t
 
 ```html
 <div
-  class="display-grid grid-cols gap sm:grid-cols-3"
-  style="--grid-cols: 2; --gap: 4; --small-grid-cols: 3"
+  class="display-grid grid-cols gap sm:grid-cols"
+  style="--grid-cols: 2; --gap: 4; --sm-grid-cols: 3"
 >
   <div class="text-center">
     <div class="z-transition-toggle z-inline-clip" tabindex="0">

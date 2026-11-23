@@ -18,6 +18,16 @@ There are several ways to capture values from the `<z-input-time>` component. Th
 <z-input-time name="time"></z-input-time>
 ```
 
+To use `<z-input-time>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden `<input>` element.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-time name="time" form="my-form"></z-input-time>
+```
+
 ## Prepopulating values
 
 To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.
@@ -311,6 +321,7 @@ The following attributes are available for this component:
 | `min`                    | String  |         | Minimum allowed time in HH:MM format.                                                        |
 | `max`                    | String  |         | Maximum allowed time in HH:MM format.                                                        |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission.                         |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only.                            |
 | `required`               | Boolean | false   | Marks the time input as required for form validation.                                        |
 | `value`                  | String  |         | Pre-populated time value in 24-hour format (HH:MM).                                          |

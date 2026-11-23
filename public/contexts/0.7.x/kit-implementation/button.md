@@ -112,7 +112,7 @@ There are several size modifiers available. Just add one of the following classe
 | `.z-button-large` | Applies large size.       |
 
 ```html
-<div class="flex flex-wrap gap-2">
+<div class="display-flex flex-wrap gap" style="--gap: 2">
   <button class="z-button z-button-default z-button-xsmall">xs</button>
   <button class="z-button z-button-primary z-button-xsmall">xs</button>
   <button class="z-button z-button-secondary z-button-xsmall">xs</button>

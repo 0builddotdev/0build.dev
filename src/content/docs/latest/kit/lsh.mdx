@@ -283,40 +283,7 @@ The component stores configuration in localStorage under the key `__Z_THEME__`:
 
 ## Internationalization
 
-The LSH component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or script tag)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Default values**
-
-### Using the i18n attribute
-
-```html
-<z-lsh
-  toggle
-  group="mode"
-  i18n='{"aria-label": "Cambiar tema", "switch-to-dark": "Cambiar a modo oscuro", "switch-to-light": "Cambiar a modo claro"}'
->
-</z-lsh>
-```
-
-### Using a configuration script
-
-```html
-<z-lsh toggle group="mode">
-  <script type="application/json" data-fn="config">
-    {
-      "i18n": {
-        "aria-label": "Thème bascule",
-        "switch-to-dark": "Passer en mode sombre",
-        "switch-to-light": "Passer en mode clair"
-      }
-    }
-  </script>
-
-  <template data-fn="template">🌓</template>
-</z-lsh>
-```
+The LSH component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-lsh"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -327,53 +294,15 @@ The LSH component supports internationalization through multiple methods with th
 | `switch-to-dark`  | Switch to dark mode  | ARIA description when switching to dark (toggle mode)  |
 | `switch-to-light` | Switch to light mode | ARIA description when switching to light (toggle mode) |
 
-## Custom classes
+## Custom classes and inline styles
 
-The LSH component supports custom CSS classes through the `cls` attribute.
-
-### Using simple string format
-
-```html
-<z-lsh cls="my-theme-button" toggle group="mode">
-  <template data-fn="template">
-    <!-- -->
-  </template>
-</z-lsh>
-```
-
-### Using JSON object format
-
-```html
-<z-lsh cls='{"button": "z-button z-button-primary z-lsh"}' toggle group="mode">
-  <template data-fn="template">
-    <!-- -->
-  </template>
-</z-lsh>
-```
+Customize the button element's classes with `cls` and inline styles with `stl` (simple string format targets `button`, and `stl` supports the same target). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls target
 
 | Target   | Description        |
 | -------- | ------------------ |
 | `button` | The button element |
-
-## Custom inline styles
-
-The LSH component supports custom inline styles through the `stl` attribute.
-
-### Example
-
-```html
-<z-lsh
-  stl='{"button": "padding: 0.5rem 1rem; border-radius: 8px;"}'
-  toggle
-  group="mode"
->
-  <template data-fn="template">
-    <!-- -->
-  </template>
-</z-lsh>
-```
 
 ## Attributes
 

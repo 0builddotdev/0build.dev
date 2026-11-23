@@ -147,7 +147,7 @@ By default, the slideshow uses a `slide` animation. You can set the `animation` 
     </div>
   </div>
   <div>
-    <div class="z-h3 my-4">Scale</div>
+    <div class="z-h3 my" style="--my: 4">Scale</div>
 
     <div
       class="z-visible-toggle z-position-relative"
@@ -181,7 +181,7 @@ By default, the slideshow uses a `slide` animation. You can set the `animation` 
     </div>
   </div>
   <div>
-    <div class="z-h3 my-4">Pull</div>
+    <div class="z-h3 my" style="--my: 4">Pull</div>
 
     <div
       class="z-visible-toggle z-position-relative"
@@ -215,7 +215,7 @@ By default, the slideshow uses a `slide` animation. You can set the `animation` 
     </div>
   </div>
   <div>
-    <div class="z-h3 my-4">Push</div>
+    <div class="z-h3 my" style="--my: 4">Push</div>
 
     <div
       class="z-visible-toggle z-position-relative"
@@ -691,7 +691,7 @@ Add content overlays using the [Position component](/docs/latest/kit/position). 
     </div>
     <div>
       <img src="/images/dark.jpg" alt="" data-z-cover />
-      <div class="z-position-bottom-right z-position-small bg-white/80 p-4">
+      <div class="z-position-bottom-right z-position-small bg/o p" style="--bg: var(--color-white); --bg-o: 80%; --p: 4">
         <h3 class="z-h3">Overlay Bottom Right</h3>
         <p class="mt" style="--mt: 4">Lorem ipsum dolor sit amet.</p>
       </div>
@@ -963,8 +963,8 @@ Transition classes from the [Transition component](/docs/latest/kit/transition) 
     <div>
       <img src="/images/photo.jpg" alt="" data-z-cover />
       <div
-        class="z-position-bottom z-transition-slide-bottom bg-black/80 py text-center color"
-        style="--py: 4; --color: var(--color-white)"
+        class="z-position-bottom z-transition-slide-bottom bg/o py text-center color"
+        style="--bg: var(--color-black); --bg-o: 80%; --py: 4; --color: var(--color-white)"
       >
         <h3 class="z-h3">Bottom</h3>
         <p class="mt" style="--mt: 4">
@@ -975,8 +975,8 @@ Transition classes from the [Transition component](/docs/latest/kit/transition) 
     <div>
       <img src="/images/dark.jpg" alt="" data-z-cover />
       <div
-        class="z-position-bottom z-transition-slide-bottom bg-black/80 py text-center color"
-        style="--py: 4; --color: var(--color-white)"
+        class="z-position-bottom z-transition-slide-bottom bg/o py text-center color"
+        style="--bg: var(--color-black); --bg-o: 80%; --py: 4; --color: var(--color-white)"
       >
         <h3 class="z-h3">Bottom</h3>
         <p class="mt" style="--mt: 4">
@@ -987,8 +987,8 @@ Transition classes from the [Transition component](/docs/latest/kit/transition) 
     <div>
       <img src="/images/light.jpg" alt="" data-z-cover />
       <div
-        class="z-position-right z-transition-slide-right w-80 bg-black/80 p text-center color"
-        style="--p: 4; --color: var(--color-black)"
+        class="z-position-right z-transition-slide-right w bg/o p text-center color"
+        style="--w: 80; --bg: var(--color-black); --bg-o: 80%; --p: 4; --color: var(--color-black)"
       >
         <h3 class="z-h3">Left</h3>
         <p class="mt" style="--mt: 4">

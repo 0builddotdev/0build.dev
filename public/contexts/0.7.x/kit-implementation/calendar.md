@@ -326,6 +326,16 @@ There are several ways to capture values from the `<z-calendar>` component. The 
 
 This is useful when you need to include the calendar component in a form and capture the selected date as part of the form submission.
 
+If the calendar needs to live outside the `<form>` tag, pass the `form` attribute with the target form's `id`. The component forwards `form` onto the rendered hidden `<input>` element.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-calendar name="calendar" form="my-form"></z-calendar>
+```
+
 ## Internationalization
 
 The Calendar component supports internationalization through multiple methods with the following priority order (highest to lowest):
@@ -537,7 +547,7 @@ The `stl` attribute supports the same targets as the `cls` attribute. See the [A
 
 ## Custom icons
 
-The Calendar component allows you to customize navigation icons through the template system:
+The Calendar component allows you to customize navigation icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults):
 
 ```html
 <div class="display-flex justify-center">
@@ -587,12 +597,28 @@ The Calendar component allows you to customize navigation icons through the temp
 </div>
 ```
 
+### Using global icons
+
+Define `<template id="z-icons">` once in your document to supply icons globally across all `<z-calendar>` instances:
+
+```html
+<template id="z-icons">
+  <svg data-key="chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+    <path d="..." />
+  </svg>
+  <svg data-key="chevron-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+    <path d="..." />
+  </svg>
+</template>
+```
+
 ### Available icon keys
 
-| Key             | Description                 |
-| --------------- | --------------------------- |
-| `chevron-left`  | Left navigation arrow icon  |
-| `chevron-right` | Right navigation arrow icon |
+| Key             | Description                                                 |
+| --------------- | ----------------------------------------------------------- |
+| `chevron-left`  | Left navigation arrow icon                                  |
+| `chevron-right` | Right navigation arrow icon                                 |
+| `calendar`      | Calendar icon (used in parent components like `input-date`) |
 
 ## Attributes
 
@@ -612,6 +638,7 @@ The following attributes are available for this component:
 | `weekday-format`         | String  | short        | Format for weekday labels: `long`, `short`, or `narrow`.                                     |
 | `lang`                   | String  | en-us        | Locale string for date formatting (e.g., "en-US", "fr-FR", "de-DE").                         |
 | `name`                   | String  |              | Name attribute for the hidden input field, enabling form submission.                         |
+| `form`                   | String  |              | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false        | Disables the entire calendar, preventing user interaction.                                   |
 | `required`               | Boolean | false        | Marks the calendar as required for form validation.                                          |
 | `placeholder`            | String  |              | Placeholder text (used in parent components like input-date).                                |

@@ -7,8 +7,16 @@ title: Release Notes
 meta:
   robots: noindex
 tbc: false
-dot: true
 ---
+
+## December 1, 2026
+
+**v0.7.16**
+
+- Add the `form` attribute to `z-calendar`, `z-input-date`, `z-input-pin`, `z-input-range`, `z-input-tag`, `z-input-time`, `z-rte`, and `z-select`, forwarding `form="<id>"` to their rendered hidden inputs so they can be used outside a `<form>` tag. See [Using components outside a form](/docs/latest/kit/web-components#using-components-outside-a-form).
+- Add a dedicated [Web Components](/docs/latest/kit/web-components) guide covering shared patterns, including [global icons](/docs/latest/kit/web-components#global-icons) via `<template id="z-icons">`, and streamline repeated boilerplate across component pages.
+- Clean up outdated Tailwind utility classes and standardize documentation across kit pages and `0.7.x` context files.
+- General bug fixes.
 
 ## November 5, 2026
 
@@ -145,7 +153,7 @@ We will leave the old repositories and websites as they are, with the exception 
 
 ### Ecosystem changes:
 
-- Introducing [Playground](https://play.0build.dev/playground) - Distraction-free HTML playground that stays out of your way. Enjoy a floating editor, realtime preview, autosave, and instant downloads.
+- Introducing [Playground](https://play.0build.dev) - Distraction-free HTML playground that stays out of your way. Enjoy a floating editor, realtime preview, autosave, and instant downloads.
 - Discontinuation of [Frankternity](https://038.0build.dev/docs/latest/ft/introduction): its binaries are independent, so you can still use it as usual; it simply won't be updated.
 
 ### Changelog

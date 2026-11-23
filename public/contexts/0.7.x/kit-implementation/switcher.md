@@ -43,7 +43,7 @@ In some cases you want to switch to another content section from within the acti
 Setting the attribute to `next` and `previous` will switch to the adjacent items.
 
 ```html
-<ul class="z-switcher mt-4">
+<ul class="z-switcher mt" style="--mt: 4">
   <li><a href="#" data-z-switcher-item="0"></a></li>
   <li><a href="#" data-z-switcher-item="1"></a></li>
   <li><a href="#" data-z-switcher-item="next"></a></li>
@@ -231,9 +231,9 @@ As an exception to the rule, add the `data-z-tab` attribute instead of `data-z-s
 
 ```html
 <ul class="z-tab" data-z-tab>
-  <li><a class="px-4 pb-3 pt-2" href="#">Item</a></li>
-  <li><a class="px-4 pb-3 pt-2" href="#">Item</a></li>
-  <li><a class="px-4 pb-3 pt-2" href="#">Item</a></li>
+  <li><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href="#">Item</a></li>
+  <li><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href="#">Item</a></li>
+  <li><a class="px pb pt" style="--px: 4; --pb: 3; --pt: 2" href="#">Item</a></li>
 </ul>
 
 <ul class="z-switcher mt" style="--mt: 4">
@@ -307,7 +307,7 @@ You can use the width and grid utility classes to display content correctly with
     </div>
   </div>
   <div>
-    <div class="display-flex flex-col gap-4 lg:flex-row">
+    <div class="display-flex flex-col gap lg:flex-row" style="--gap: 4">
       <div class="flex-none lg:order-last">
         <ul
           class="z-tab-right"
@@ -391,8 +391,8 @@ content switching has to be changed by using the `toggle` option.
 To apply the switcher to the [Nav component](/docs/latest/kit/nav), add the `data-z-switcher` attribute to the nav `<ul>` element.
 
 ```html
-<div class="flex">
-  <div class="w-1/4">
+<div class="display-flex">
+  <div class="[w]" style="--w: 25%">
     <ul class="z-nav z-nav-default" data-z-switcher="connect: #my-id">
       ...
     </ul>

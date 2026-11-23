@@ -226,7 +226,11 @@ Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<text
 
 ## Icons
 
-By default, all internal icon slots render empty so you can supply your own SVG icons without bundle bloat. You can provide icons globally via `<template id="z-icons">` or locally per component via `<template data-fn="icons">`:
+By default, all internal icon slots render empty so you can supply your own SVG icons without bundle bloat. Icons resolve in the following priority order (highest to lowest):
+
+1. **Component-level icons** via `<template data-fn="icons">`
+2. **Global icons** via `<template id="z-icons">`
+3. **Built-in defaults**
 
 ```html
 <z-kv>
@@ -239,6 +243,20 @@ By default, all internal icon slots render empty so you can supply your own SVG 
   </template>
 </z-kv>
 
+```
+
+### Using global icons
+
+Place a `<template id="z-icons">` element once in your document (for example in `<head>` or before your components) so every `<z-kv>` instance inherits the same icon set:
+
+```html
+<template id="z-icons">
+  <svg data-key="plus" viewBox="0 0 24 24" width="16" height="16"><!-- ... --></svg>
+  <svg data-key="wand" viewBox="0 0 24 24" width="16" height="16"><!-- ... --></svg>
+  <svg data-key="eye" viewBox="0 0 24 24" width="16" height="16"><!-- ... --></svg>
+  <svg data-key="eye-off" viewBox="0 0 24 24" width="16" height="16"><!-- ... --></svg>
+  <svg data-key="trash-2" viewBox="0 0 24 24" width="16" height="16"><!-- ... --></svg>
+</template>
 ```
 
 ### Available icon keys

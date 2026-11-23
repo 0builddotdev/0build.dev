@@ -27,7 +27,7 @@ Add `.z-subnav-primary` for a pill-styled primary subnav:
 <ul class="z-subnav z-subnav-primary">
   <li class="z-active"><a href="#">Active</a></li>
   <li><a href="#">Item</a></li>
-  <li><span class="opacity-50">Disabled</span></li>
+  <li><span class="opacity" style="--opacity: 0.5">Disabled</span></li>
 </ul>
 ```
 

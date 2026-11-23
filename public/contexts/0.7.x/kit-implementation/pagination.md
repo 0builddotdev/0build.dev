@@ -17,12 +17,12 @@ To add an icon, just add the `data-z-pagination-previous` or `data-z-pagination-
   <ul class="z-pagination z-pagination-default">
     <li>
       <a href="#">
-        <span class="mr-2" data-z-pagination-previous></span>
+        <span class="mr" style="--mr: 2" data-z-pagination-previous></span>
         Previous
       </a>
     </li>
     <li>
-      <a href="#">Next <span class="ml-2" data-z-pagination-next></span></a>
+      <a href="#">Next <span class="ml" style="--ml: 2" data-z-pagination-next></span></a>
     </li>
   </ul>
 </nav>
@@ -391,12 +391,12 @@ The Pagination component utilizes flexbox, so navigations can easily be aligned 
   >
     <li>
       <a href="#">
-        <span class="mr-2" data-z-pagination-previous></span>
+        <span class="mr" style="--mr: 2" data-z-pagination-previous></span>
         Previous
       </a>
     </li>
     <li>
-      <a href="#">Next <span class="ml-2" data-z-pagination-next></span></a>
+      <a href="#">Next <span class="ml" style="--ml: 2" data-z-pagination-next></span></a>
     </li>
   </ul>
 </nav>

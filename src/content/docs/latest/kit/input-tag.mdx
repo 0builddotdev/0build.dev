@@ -45,6 +45,16 @@ There are several ways to capture values from the `<z-input-tag>` component. The
 <z-input-tag name="tags"></z-input-tag>
 ```
 
+To use `<z-input-tag>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its generated hidden input fields. See [Web Components — Form integration](/docs/latest/kit/web-components#using-components-outside-a-form).
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-tag name="tags" form="my-form"></z-input-tag>
+```
+
 ## Prepopulating values
 
 To prepopulate the Input Tag component with existing values, simply pass the `value` attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data.
@@ -74,19 +84,7 @@ By default, tags are created when pressing Enter or comma (,). Customize delimit
 
 ## Internationalization
 
-The Input Tag component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or script tag)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Default values**
-
-### Using the i18n attribute
-
-<Snippet project="kit" component="input_tag.i18n" />
-
-### Using a configuration script
-
-<Snippet project="kit" component="input_tag.i18n_config" />
+The Input Tag component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-input-tag"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -102,36 +100,9 @@ The Input Tag component supports internationalization through multiple methods w
 | `max-tags-error`   | Maximum {'{max}'} tags allowed            | Error message for max tags limit (supports {'{max}'} placeholder) |
 | `input-label`      | Tag input                                 | ARIA label for input field                                        |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Input Tag component supports custom CSS classes through the `cls` attribute. This allows you to style specific elements within the tag input.
-
-### Using simple string format
-
-Apply a class to the default element (host-inner):
-
-```html
-<z-input-tag cls="my-tag-input"></z-input-tag>
-```
-
-### Using JSON object format
-
-Target specific elements within the input tag:
-
-```html
-<z-input-tag 
-  cls='{
-    "host-inner": "tag-container",
-    "wrapper": "z-input-tag custom-wrapper",
-    "tag-list": "tags-list",
-    "tag": "z-tag z-tag-primary",
-    "tag-text": "tag-label",
-    "tag-remove": "remove-btn",
-    "input": "z-input",
-    "error": "error-message"
-  }'>
-</z-input-tag>
-```
+Customize internal element classes with `cls` and inline styles with `stl` (simple string format targets `host-inner`, and `stl` supports the exact same targets as `cls`). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls targets
 
@@ -145,22 +116,6 @@ Target specific elements within the input tag:
 | `tag-remove` | Remove button inside tag                              |
 | `input`      | The text input field                                  |
 | `error`      | Error message container (shown on validation failure) |
-
-## Custom inline styles
-
-The Input Tag component supports custom inline styles through the `stl` attribute. The `stl` attribute supports the same targets as the `cls` attribute. See the [Available cls targets](#available-cls-targets) table above for a complete list of targetable elements.
-
-### Example
-
-```html
-<z-input-tag 
-  stl='{
-    "wrapper": "padding: 0.5rem; border: 1px solid #ddd;",
-    "tag": "margin: 0.25rem; padding: 0.25rem 0.5rem;",
-    "input": "min-width: 120px; flex-grow: 1;"
-  }'>
-</z-input-tag>
-```
 
 ## Behavior
 
@@ -219,7 +174,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 
 ## Preventing layout shift
 
-When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+To avoid a flash of unstyled content while the component hydrates, reserve minimum height on the parent element (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
 <div class="[min-h]" style="--min-h: 2.875rem">
@@ -227,7 +182,7 @@ When loading Web Components, a brief delay may cause a flash of unstyled content
 </div>
 ```
 
-Please note that we used `min-h-*` because component might grow in height depending on the number of tags.
+Please note that we used `[min-h]` because the component might grow in height depending on the number of tags.
 
 ## Attributes
 
@@ -241,6 +196,7 @@ Please note that we used `min-h-*` because component might grow in height depend
 | `allow-duplicates`       | Boolean | false   | Allows duplicate tags when enabled.                                               |
 | `max-tags`               | Number  | 0       | Maximum number of tags allowed (0 = unlimited).                                   |
 | `name`                   | String  |         | Name attribute for hidden input fields (automatically appends []).                |
+| `form`                   | String  |         | Associates the hidden input fields with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false   | Disables input field and prevents tag editing/removal.                            |
 | `placeholder`            | String  |         | Placeholder text for input field (overrides i18n default).                        |
 | `value`                  | String  |         | Comma-separated list of tags to prepopulate.                                      |

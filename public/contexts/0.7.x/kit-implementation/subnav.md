@@ -38,7 +38,7 @@ There are several style modifiers available. Just add one of the following class
   <li class="z-active"><a href="#">Active</a></li>
   <li><a href="#">Item</a></li>
   <li><a href="#">Item</a></li>
-  <li><span class="opacity-50">Disabled</span></li>
+  <li><span class="opacity" style="--opacity: 0.5">Disabled</span></li>
 </ul>
 ```
 

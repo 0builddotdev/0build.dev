@@ -22,7 +22,7 @@ You can use any element to toggle an offcanvas sidebar. To enable the necessary 
   <!-- This is the offcanvas -->
   <div id="my-id" data-z-offcanvas>
     <div class="z-offcanvas-bar">
-      <button class="z-offcanvas-close absolute top-4 right-4" type="button" data-z-close></button>
+      <button class="z-offcanvas-close absolute top right" style="--top: 4; --right: 4" type="button" data-z-close></button>
     </div>
   </div>
 </body>

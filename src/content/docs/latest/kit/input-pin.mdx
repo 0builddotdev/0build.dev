@@ -33,6 +33,16 @@ There are several ways to capture values from the `<z-input-pin>` component. The
 <z-input-pin name="pin"></z-input-pin>
 ```
 
+To use `<z-input-pin>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden `<input>` element. See [Web Components — Form integration](/docs/latest/kit/web-components#using-components-outside-a-form).
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-pin name="pin" form="my-form"></z-input-pin>
+```
+
 ## Customize length
 
 By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the `length` attribute to the `<z-input-pin>` element. Simply specify the desired length as a numerical value, and the component will automatically adjust to accommodate the specified number of inputs.
@@ -72,39 +82,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 
 ## Internationalization
 
-The Input PIN component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or script tag)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Default values**
-
-### Using the i18n attribute
-
-<Snippet project="kit" component="input_pin.i18n" />
-
-### Using a configuration script
-
-<Snippet project="kit" component="input_pin.i18n_config" />
-
-### Using global i18n
-
-Place this in your document `<head>` or before any input-pin components:
-
-```html
-<script id="z-i18n" type="application/json">
-  {
-    "z-input-pin": {
-      "label": "Bestätigungscode",
-      "description": "Geben Sie den {length}-stelligen Code ein",
-      "field-label": "Ziffer {n} von {total}",
-      "loaded": "PIN-Eingabe bereit",
-      "complete": "PIN-Eingabe abgeschlossen",
-      "field-filled": "Feld {n} ausgefüllt",
-      "invalid-character": "Ungültiges Zeichen eingegeben"
-    }
-  }
-</script>
-```
+The Input PIN component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-input-pin"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -118,49 +96,9 @@ Place this in your document `<head>` or before any input-pin components:
 | `field-filled`      | Field {'{n}'} filled          | Screen reader announcement when a field is filled (supports {'{n}'} placeholder) |
 | `invalid-character` | Invalid character entered     | Screen reader announcement for invalid input                                     |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Input PIN component supports custom CSS classes through the `cls` attribute. This allows you to style specific elements within the PIN input without modifying the component's internal structure.
-
-### Using simple string format
-
-Apply a class to the default element (host-inner):
-
-```html
-<z-input-pin cls="my-pin-input"></z-input-pin>
-```
-
-### Using JSON object format
-
-Target specific elements within the input pin:
-
-```html
-<z-input-pin
-  cls='{
-    "host-inner": "pin-container",
-    "wrapper": "z-input-pin z-input-pin-separated",
-    "input": "z-input z-form-large",
-    "label": "pin-label",
-    "description": "pin-desc"
-  }'
->
-</z-input-pin>
-```
-
-### Using configuration script
-
-```html
-<z-input-pin>
-  <script type="application/json" data-fn="config">
-    {
-      "cls": {
-        "wrapper": "z-input-pin z-input-pin-separated",
-        "input": "z-input"
-      }
-    }
-  </script>
-</z-input-pin>
-```
+Customize internal element classes with `cls` and inline styles with `stl` (simple string format targets `host-inner`, and `stl` supports the exact same targets as `cls`). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls targets
 
@@ -171,54 +109,6 @@ Target specific elements within the input pin:
 | `input`       | Individual input fields                              |
 | `label`       | The label element (visually hidden by default)       |
 | `description` | The description element (visually hidden by default) |
-
-## Custom inline styles
-
-The Input PIN component supports custom inline styles through the `stl` attribute. This allows you to apply specific CSS styles to individual elements within the PIN input.
-
-### Using simple string format
-
-Apply styles to the default element (host-inner):
-
-```html
-<z-input-pin stl="margin\: 2rem 0;"></z-input-pin>
-```
-
-### Using JSON object format
-
-Target specific elements with custom styles:
-
-```html
-<z-input-pin
-  stl='{
-    "container": "margin: 2rem 0;",
-    "wrapper": "gap: 1rem; display: flex;",
-    "input": "width: 50px; height: 60px; font-size: 24px; text-align: center; border: 2px solid #ddd; border-radius: 8px;",
-    "label": "font-weight: 600; font-size: 1.125rem;",
-    "description": "color: #666; font-size: 0.875rem;"
-  }'
->
-</z-input-pin>
-```
-
-### Using configuration script
-
-```html
-<z-input-pin>
-  <script type="application/json" data-fn="config">
-    {
-      "stl": {
-        "wrapper": "gap: 0.75rem;",
-        "input": "width: 45px; height: 55px;"
-      }
-    }
-  </script>
-</z-input-pin>
-```
-
-### Available stl targets
-
-The `stl` attribute supports the same targets as the `cls` attribute. See the [Available cls targets](#available-cls-targets) table above for a complete list of targetable elements.
 
 ## Keyboard navigation
 
@@ -246,7 +136,7 @@ The component supports pasting complete PIN codes. When a user pastes text:
 
 ## Preventing layout shift
 
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+To avoid a flash of unstyled content while the component hydrates, reserve height on the parent element (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
 <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
@@ -265,6 +155,7 @@ The following attributes are available for this component:
 | `input-mode`             | String  | numeric | Input mode for mobile keyboards: `numeric` or `text`                              |
 | `show-labels`            | Boolean | false   | Whether to show labels and descriptions visually (default: hidden but accessible) |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission               |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only                  |
 | `required`               | Boolean | false   | Marks the PIN input as required for form validation                               |
 | `value`                  | String  |         | Pre-populated PIN value                                                           |

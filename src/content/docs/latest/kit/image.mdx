@@ -18,7 +18,7 @@ The Image component emulates browser features of the `<img>` element, but for ba
 To apply this component, add the `data-z-img` and the `data-src` attribute containing the image path for the background image to a `div` or any other element. By default, the background image will be lazy-loaded as it enters the viewport when scrolling.
 
 ```html
-<div data-src="" data-z-img>…</div>
+<div data-src="" data-z-img>...</div>
 ```
 
 <Snippet project="kit" component="image.basic" />
@@ -28,7 +28,7 @@ To apply this component, add the `data-z-img` and the `data-src` attribute conta
 To avoid lazy loading background images for the first visible viewport but still use other features of this component, add the `loading="eager"` parameter to the `data-z-img` attribute.
 
 ```html
-<div data-src="" data-z-img="loading: eager">…</div>
+<div data-src="" data-z-img="loading: eager">...</div>
 ```
 
 <Snippet project="kit" component="image.eager_loading" />
@@ -38,7 +38,7 @@ To avoid lazy loading background images for the first visible viewport but still
 To use the `srcset` feature for background images, just add the `data-srcset` attribute. Optionally, add the `sizes` attribute but without a prefix.
 
 ```html
-<div data-src="" data-srcset="" sizes="" data-z-img>…</div>
+<div data-src="" data-srcset="" sizes="" data-z-img>...</div>
 ```
 
 <Snippet project="kit" component="image.srcset" />
@@ -48,9 +48,9 @@ To use the `srcset` feature for background images, just add the `data-srcset` at
 To use different image sources just like the `<picture>` element that contains `<source>` elements does, add the `source` attribute with `srcset`, `media` and `type` parameters.
 
 ```html
-<div sources="srcset: ____; media: ____" data-src="" data-z-img>…</div>
+<div sources="srcset: ____; media: ____" data-src="" data-z-img>...</div>
 
-<div sources="srcset: ____; type: ____" data-src="" data-z-img>…</div>
+<div sources="srcset: ____; type: ____" data-src="" data-z-img>...</div>
 ```
 
 <Snippet project="kit" component="image.picture_sources" />
@@ -65,7 +65,7 @@ It's possible to offer multiple image sources and also multiple resolutions for 
   sizes=""
   data-z-img
 >
-  …
+  ...
 </div>
 ```
 
@@ -99,7 +99,7 @@ The JSON needs to be HTML encoded.
   data-src=""
   data-z-img
 >
-  …
+  ...
 </div>
 ```
 

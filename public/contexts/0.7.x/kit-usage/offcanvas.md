@@ -15,7 +15,7 @@ Add `data-z-offcanvas` and an `id` to a parent `<div>` element. Toggle it using 
 
 <div class="z-offcanvas" id="my-id" data-z-offcanvas>
   <div class="z-offcanvas-bar">
-    <button class="z-offcanvas-close absolute top-4 right-4" type="button" data-z-close></button>
+    <button class="z-offcanvas-close absolute top right" style="--top: 4; --right: 4" type="button" data-z-close></button>
     <h3 class="z-h3">Title</h3>
     <p>Content</p>
   </div>

@@ -24,6 +24,16 @@ There are several ways to capture values from the `<z-input-pin>` component. The
 <z-input-pin name="pin"></z-input-pin>
 ```
 
+To use `<z-input-pin>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden `<input>` element.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-pin name="pin" form="my-form"></z-input-pin>
+```
+
 ## Customize length
 
 By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the `length` attribute to the `<z-input-pin>` element. Simply specify the desired length as a numerical value, and the component will automatically adjust to accommodate the specified number of inputs.
@@ -331,6 +341,7 @@ The following attributes are available for this component:
 | `input-mode`             | String  | numeric | Input mode for mobile keyboards: `numeric` or `text`                              |
 | `show-labels`            | Boolean | false   | Whether to show labels and descriptions visually (default: hidden but accessible) |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission               |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only                  |
 | `value`                  | String  |         | Pre-populated PIN value                                                           |
 | `cls`                    | String  |         | Custom CSS classes. Can be simple string or JSON object for targeting elements    |

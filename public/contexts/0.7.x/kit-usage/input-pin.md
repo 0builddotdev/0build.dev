@@ -16,6 +16,16 @@ Add the `name` attribute to automatically generate a hidden input field for form
 <z-input-pin name="pin"></z-input-pin>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden `<input>` with an external `<form>` when placing `<z-input-pin>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-pin name="pin" form="my-form"></z-input-pin>
+```
+
 ## Customize length
 
 Defaults to 6 characters. Set the `length` attribute to change the number of inputs.
@@ -261,6 +271,7 @@ Set a predefined height on the parent element to prevent layout shift before Web
 | `input-mode`             | String  | numeric | Input mode for mobile keyboards: `numeric` or `text`                              |
 | `show-labels`            | Boolean | false   | Whether to show labels and descriptions visually (default: hidden but accessible) |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission               |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing placement outside `<form>` |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only                  |
 | `value`                  | String  |         | Pre-populated PIN value                                                           |
 | `cls`                    | String  |         | Custom CSS classes. Can be simple string or JSON object for targeting elements    |

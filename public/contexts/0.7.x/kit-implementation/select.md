@@ -45,6 +45,20 @@ There are several ways to capture values from the `<z-select>` component. The si
 
 <span class="z-label z-label-primary">Note</span> If you don't specify a `value` attribute for an `<option>` tag, it will default to using its text content as the value instead.
 
+To place `<z-select>` outside a `<form>` tag, pass the `form` attribute with the target form's `id`. The component forwards `form` onto its rendered hidden input(s).
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-select name="fruit" form="my-form">
+  <select data-fn="data-source" hidden>
+    <option value="apple">Apple</option>
+  </select>
+</z-select>
+```
+
 ## Size modifiers
 
 There are several size modifiers available. Just add one of the following classes to make the fake input smaller or larger.
@@ -777,7 +791,7 @@ To prevent user input, add the `disabled` attribute to the `<z-select>` element.
 
 ## Icon
 
-This component allows you to customize icons through the template system:
+This component allows you to customize icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults):
 
 ```html
 <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
@@ -812,6 +826,26 @@ This component allows you to customize icons through the template system:
   </z-select>
 </div>
 ```
+
+### Using global icons
+
+Place `<template id="z-icons">` once in your document to supply icons globally across `<z-select>` instances:
+
+```html
+<template id="z-icons">
+  <svg data-key="chevrons-up-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+</template>
+```
+
+### Available icon keys
+
+| Key                | Description                                                  |
+| ------------------ | ------------------------------------------------------------ |
+| `chevrons-up-down` | Trigger button indicator icon                                |
+| `check`            | Checkmark icon displayed next to selected options            |
+| `search`           | Search icon displayed inside the search input (`searchable`) |
 
 ### Options icon
 
@@ -1152,6 +1186,7 @@ The following attributes are available for this component:
 | `multiple`               | Boolean | false                                                 | Enables multi-select mode                                                        |
 | `icon`                   | String  |                                                       | Custom icon/text displayed in the button                                         |
 | `name`                   | String  |                                                       | Name attribute for hidden input(s), enabling form submission                     |
+| `form`                   | String  |                                                       | Associates hidden input(s) with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag |
 | `disabled`               | Boolean | false                                                 | Disables the entire component, preventing user interaction                       |
 | `required`               | Boolean | false                                                 | Marks the select as required for form validation                                 |
 | `placeholder`            | String  |                                                       | Custom placeholder text when no option is selected                               |

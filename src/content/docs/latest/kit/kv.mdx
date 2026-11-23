@@ -8,7 +8,6 @@ meta:
   description: "An interactive key-value table component for managing dynamic pairs of keys and values, supporting per-row sensitivity, multiline textareas, granular field locking, and native form integration."
 webc: true
 context: https://0build.dev/contexts/0.7.x/kit-implementation/kv.md
-dot: true
 ---
 
 import Snippet from "snippets/component.astro";
@@ -131,7 +130,7 @@ Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<text
 
 ## Icons
 
-By default, internal icon slots use built-in icons, and you can also supply your own SVG icons globally via `<template id="z-icons">` or locally per component via `<template data-fn="icons">`:
+Customize internal icon slots locally via `<template data-fn="icons">` or globally via `<template id="z-icons">`. See [Web Components — Custom icons](/docs/latest/kit/web-components#custom-icons) for details and priority order.
 
 <Snippet project="kit" component="kv.custom_icons" />
 
@@ -147,45 +146,7 @@ By default, internal icon slots use built-in icons, and you can also supply your
 
 ## Internationalization
 
-The Key-Value component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or `<script data-fn="config">`)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Default values**
-
-### Using the i18n attribute
-
-<Snippet project="kit" component="kv.i18n" />
-
-### Using a configuration script
-
-<Snippet project="kit" component="kv.i18n_config" />
-
-### Using global i18n
-
-Place this in your document `<head>` or before any `<z-kv>` components:
-
-```html
-<script id="z-i18n" type="application/json">
-  {
-    "z-kv": {
-      "header-key": "Schlüssel",
-      "header-value": "Wert",
-      "placeholder-key": "Schlüssel eingeben",
-      "placeholder-value": "Wert eingeben",
-      "add-button-text": "Hinzufügen",
-      "add-row-label": "Zeile hinzufügen",
-      "remove-row-label": "Zeile {index} entfernen",
-      "toggle-visibility-label": "Sichtbarkeit für Zeile {index} umschalten",
-      "generate-random-label": "Zufallswert für Zeile {index} generieren",
-      "table-label": "Schlüssel-Wert-Paare",
-      "actions-label": "Aktionen",
-      "key-label": "Schlüssel für Zeile {index}",
-      "value-label": "Wert für Zeile {index}"
-    }
-  }
-</script>
-```
+The Key-Value component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-kv"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -205,48 +166,9 @@ Place this in your document `<head>` or before any `<z-kv>` components:
 | `key-label`               | `"Key for row {index}"`                   | `aria-label` for a row's key input field. Supports `{index}`.                            |
 | `value-label`             | `"Value for row {index}"`                 | `aria-label` for a row's value input or textarea field. Supports `{index}`.              |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Key-Value component supports custom CSS classes through the `cls` attribute or configuration script. Every styled element also exposes a matching `data-part="<target>"` attribute in the DOM for easy inspection in browser DevTools.
-
-### Using simple string format
-
-Apply a class to the default element (`host-inner`):
-
-```html
-<z-kv cls="z-kv my-custom-kv-wrapper"></z-kv>
-```
-
-### Using JSON object format
-
-Target specific elements within the component:
-
-```html
-<z-kv
-  cls='{
-    "host-inner": "z-kv rounded-lg",
-    "table": "z-table z-table-divider z-table-striped",
-    "input": "z-input z-input-sm",
-    "add-button": "z-button z-button-primary z-button-sm"
-  }'
-></z-kv>
-```
-
-### Using configuration script
-
-```html
-<z-kv>
-  <script type="application/json" data-fn="config">
-    {
-      "cls": {
-        "table": "z-table z-table-divider",
-        "add-button": "z-button z-button-default z-button-sm",
-        "remove-button": "z-button z-button-danger z-button-icon"
-      }
-    }
-  </script>
-</z-kv>
-```
+Customize internal element classes with `cls` and inline styles with `stl` (simple string format targets `host-inner`, and `stl` supports the exact same targets as `cls`). Every styled element also exposes a matching `data-part="<target>"` attribute in the DOM for easy inspection in browser DevTools. See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls targets
 
@@ -278,51 +200,6 @@ Target specific elements within the component:
 | `add-wrapper`        | `"z-kv-add-wrapper"`                        | Flex container `<div>` centering the add button inside `add-cell`.                                 |
 | `add-button`         | `"z-button z-button-default"`               | The bottom "Add" `<button>` with icon and text label.                                              |
 
-## Custom inline styles
-
-The Key-Value component supports custom inline styles through the `stl` attribute or configuration script.
-
-### Using simple string format
-
-Apply inline styles to the default element (`host-inner`):
-
-```html
-<z-kv stl="max-width\: 800px;"></z-kv>
-```
-
-### Using JSON object format
-
-Target specific elements with custom inline styles:
-
-```html
-<z-kv
-  stl='{
-    "host-inner": "max-width: 900px;",
-    "data-key": "width: 30%;",
-    "add-cell": "padding: 0.75rem;"
-  }'
-></z-kv>
-```
-
-### Using configuration script
-
-```html
-<z-kv>
-  <script type="application/json" data-fn="config">
-    {
-      "stl": {
-        "data-key": "width: 240px;",
-        "value-textarea": "min-height: 80px;"
-      }
-    }
-  </script>
-</z-kv>
-```
-
-### Available stl targets
-
-The `stl` attribute supports the exact same targets as the `cls` attribute. See the [Available cls targets](#available-cls-targets) table above for the complete list of targetable elements.
-
 ## Error state
 
 To indicate a validation error state on the component or specific inputs, apply `.z-form-danger` via the `cls` attribute:
@@ -331,7 +208,7 @@ To indicate a validation error state on the component or specific inputs, apply 
 
 ## Preventing layout shift
 
-When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server:
+To avoid a flash of unstyled content while the component hydrates, reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
 <div class="[min-h]" style="--min-h: 8.75rem">

@@ -331,7 +331,7 @@ Alternatively, the Drop component has two additional animation types that are no
 ```
 
 ```html
-<div class="flex flex-wrap gap-2">
+<div class="display-flex flex-wrap gap" style="--gap: 2">
   <div class="z-inline">
     <button class="z-button z-button-default" type="button">Slide Top</button>
     <div

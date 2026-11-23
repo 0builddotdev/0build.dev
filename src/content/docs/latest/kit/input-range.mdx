@@ -42,6 +42,16 @@ values on the server side.
 <z-input-range name="range"></z-input-range>
 ```
 
+To use `<z-input-range>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden input(s) in both single and dual-knob (`multiple`) modes. See [Web Components — Form integration](/docs/latest/kit/web-components#using-components-outside-a-form).
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-range name="range" form="my-form"></z-input-range>
+```
+
 ## Prepopulating values
 
 Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML. This is particularly useful when you need to display existing data that users can adjust or confirm.
@@ -91,7 +101,7 @@ To prevent user input, add the `disabled` attribute to the `<z-input-range>` ele
 
 ## Preventing layout shift
 
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+To avoid a flash of unstyled content while the component hydrates, reserve height on the parent element (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
 <div class="h" style="--h: 10">
@@ -101,37 +111,7 @@ When loading Web Components, there may be a brief delay before the content is fu
 
 ## Internationalization
 
-The Input Range component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-1. **Component-level i18n** (via `i18n` attribute or script tag)
-2. **Global component-specific namespace** (via `<script id="z-i18n">`)
-3. **Default values**
-
-### Using the i18n attribute
-
-<Snippet project="kit" component="input_range.i18n" />
-
-### Using a configuration script
-
-<Snippet project="kit" component="input_range.i18n_config" />
-
-### Using global i18n
-
-Place this in your document `<head>` or before any input-range components:
-
-```html
-<script id="z-i18n" type="application/json">
-  {
-    "z-input-range": {
-      "aria-value-text": "Wert: {value}",
-      "aria-range-text": "Bereich von {low} bis {high}",
-      "low-knob-label": "Mindestwert",
-      "high-knob-label": "Höchstwert",
-      "aria-label": "Bereichsschieberegler"
-    }
-  }
-</script>
-```
+The Input Range component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-input-range"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -143,59 +123,9 @@ Place this in your document `<head>` or before any input-range components:
 | `high-knob-label` | Maximum value                      | ARIA label for the high knob (multiple mode only)                               |
 | `aria-label`      | Range slider                       | ARIA label for the component group                                              |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Input Range component supports custom CSS classes through the `cls` attribute. This allows you to style specific elements within the slider without modifying the component's internal structure.
-
-### Using simple string format
-
-Apply a class to the default element (host-inner):
-
-```html
-<z-input-range cls="my-range-slider"></z-input-range>
-```
-
-### Using JSON object format
-
-Target specific elements within the input range:
-
-```html
-<z-input-range
-  cls='{
-    "host-inner": "range-container",
-    "runnable": "range-track",
-    "fill": "range-fill",
-    "knob": "range-knob",
-    "knob-low": "low-knob",
-    "knob-high": "high-knob",
-    "knob-dragging": "dragging",
-    "label": "value-label",
-    "label-top": "label-above",
-    "label-bottom": "label-below"
-  }'
-  min="0"
-  max="100"
-  value="50"
-  label
->
-</z-input-range>
-```
-
-### Using configuration script
-
-```html
-<z-input-range min="0" max="100" value="50" label>
-  <script type="application/json" data-fn="config">
-    {
-      "cls": {
-        "host-inner": "z-input-range",
-        "knob": "custom-knob",
-        "fill": "custom-fill"
-      }
-    }
-  </script>
-</z-input-range>
-```
+Customize internal element classes with `cls` and inline styles with `stl` (simple string format targets `host-inner`, and `stl` supports the exact same targets as `cls`). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls targets
 
@@ -212,58 +142,6 @@ Target specific elements within the input range:
 | `label-top`     | Class applied when label-position="top"                               |
 | `label-bottom`  | Class applied when label-position="bottom"                            |
 
-## Custom inline styles
-
-The Input Range component supports custom inline styles through the `stl` attribute. This allows you to apply specific CSS styles to individual elements within the slider.
-
-### Using simple string format
-
-Apply styles to the default element (host-inner):
-
-```html
-<z-input-range stl="padding\: 2rem 0; margin\: 1rem 0;"></z-input-range>
-```
-
-### Using JSON object format
-
-Target specific elements with custom styles:
-
-```html
-<z-input-range
-  stl='{
-    "host-inner": "position: relative; padding: 2rem 0;",
-    "runnable": "height: 8px; background: #e0e0e0; border-radius: 4px;",
-    "fill": "background: #1e87f0; height: 8px; border-radius: 4px;",
-    "knob": "width: 24px; height: 24px; border-radius: 50%; background: white; border: 2px solid #1e87f0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);",
-    "label": "font-size: 14px; font-weight: 500; color: #333;"
-  }'
-  min="0"
-  max="100"
-  value="50"
-  label
->
-</z-input-range>
-```
-
-### Using configuration script
-
-```html
-<z-input-range min="0" max="100" value="50" label>
-  <script type="application/json" data-fn="config">
-    {
-      "stl": {
-        "host-inner": "padding: 1.5rem 0;",
-        "knob": "width: 20px; height: 20px;"
-      }
-    }
-  </script>
-</z-input-range>
-```
-
-### Available stl targets
-
-The `stl` attribute supports the same targets as the `cls` attribute. See the [Available cls targets](#available-cls-targets) table above for a complete list of targetable elements.
-
 ## Attributes
 
 The following attributes are available for this component:
@@ -278,6 +156,7 @@ The following attributes are available for this component:
 | `label-position`         | String         | top     | Position of the label relative to knob: `top` or `bottom`                        |
 | `aria-label`             | String         |         | Custom ARIA label for the component (overrides i18n default)                     |
 | `name`                   | String         |         | Name attribute for hidden input(s), enabling form submission                     |
+| `form`                   | String         |         | Associates hidden input(s) with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag |
 | `disabled`               | Boolean        | false   | Disables the entire component, preventing user interaction                       |
 | `required`               | Boolean        | false   | Marks the input as required for form validation                                  |
 | `value`                  | String         |         | Pre-set value (single) or comma-separated values (multiple mode)                 |

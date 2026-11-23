@@ -223,7 +223,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 ```html
 <form class="z-form-stacked">
   <div>
-    <label class="z-form-label block"></label>
+    <label class="z-form-label display-block"></label>
     <div class="z-form-controls">…</div>
   </div>
   <div>
@@ -455,7 +455,7 @@ Use a button, text or a link as a select form. Just add the `target: SELECTOR` o
       </select>
       <button class="z-button z-button-default" type="button" tabindex="-1">
         <span></span>
-        <span class="ml-2">
+        <span class="ml" style="--ml: 2">
           <z-icon icon="chevron-down"></z-icon>
         </span>
       </button>
@@ -490,7 +490,7 @@ Form text can be created using `.z-form-help` and should be explicitly associate
 Use the following toggle switch component to ask for a yes or no type of input from your users without the use of JavaScript. You can also add the the `.z-toggle-switch-danger` modifier to apply a danger style.
 
 ```html
-<div class="flex items-center space-x" style="--space-x: 2">
+<div class="display-flex items-center space-x" style="--space-x: 2">
   <input
     class="z-toggle-switch z-toggle-switch-primary"
     id="toggle-switch"
@@ -499,7 +499,7 @@ Use the following toggle switch component to ask for a yes or no type of input f
   <label class="z-form-label" for="toggle-switch">Toggle me</label>
 </div>
 
-<div class="mt flex items-center space-x" style="--mt: 4; --space-x: 2">
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
   <input
     class="z-toggle-switch z-toggle-switch-primary"
     checked
@@ -509,7 +509,7 @@ Use the following toggle switch component to ask for a yes or no type of input f
   <label class="z-form-label" for="toggle-checked">Checked toggle</label>
 </div>
 
-<div class="mt flex items-center space-x" style="--mt: 4; --space-x: 2">
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
   <input
     class="z-toggle-switch z-toggle-switch-primary"
     disabled
@@ -519,7 +519,7 @@ Use the following toggle switch component to ask for a yes or no type of input f
   <label class="z-form-label" for="toggle-disabled">Disabled toggle</label>
 </div>
 
-<div class="mt flex items-center space-x" style="--mt: 4; --space-x: 2">
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
   <input
     class="z-toggle-switch z-toggle-switch-primary"
     checked
@@ -532,7 +532,7 @@ Use the following toggle switch component to ask for a yes or no type of input f
   >
 </div>
 
-<div class="mt flex items-center space-x" style="--mt: 4; --space-x: 2">
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
   <input
     class="z-toggle-switch z-toggle-switch-danger"
     checked

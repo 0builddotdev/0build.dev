@@ -32,7 +32,8 @@ Add `.z-modal-close` and `data-z-close` (from the [Close component](/docs/latest
 <div id="modal-close-default" data-z-modal>
   <div class="z-modal-dialog z-modal-body">
     <button
-      class="z-modal-close absolute right-4 top-4"
+      class="z-modal-close absolute right top"
+      style="--right: 4; --top: 4"
       type="button"
       data-z-close
     ></button>
@@ -66,7 +67,8 @@ Use these classes to divide the modal into header, body, and footer sections.
 <div class="z-modal" data-z-modal>
   <div class="z-modal-dialog">
     <button
-      class="z-modal-close absolute right-4 top-4"
+      class="z-modal-close absolute right top"
+      style="--right: 4; --top: 4"
       type="button"
       data-z-close
     ></button>

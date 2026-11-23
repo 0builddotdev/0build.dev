@@ -77,7 +77,8 @@ This is an example of how this component is used with the [Modal component](/doc
 <div id="modal" data-z-modal>
   <div class="z-modal-dialog z-modal-body">
     <button
-      class="z-modal-close absolute right-4 top-4"
+      class="z-modal-close absolute right top"
+      style="--right: 4; --top: 4"
       type="button"
       data-z-close
     ></button>
@@ -100,7 +101,7 @@ This is an example of how this component is used with the [Modal component](/doc
       data-z-close
     ></button>
     <h2 class="z-modal-title">Are you absolutely sure?</h2>
-    <div class="my text-sm text-muted-foreground" style="--my: 4">
+    <div class="my text-sm color" style="--my: 4; --color: var(--z-muted-f)">
       This action cannot be undone. This will permanently delete your account
       and remove your data from our servers.
     </div>

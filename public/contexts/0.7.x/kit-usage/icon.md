@@ -121,7 +121,7 @@ Apply custom inline styles via the `stl` attribute.
 Set a predefined size on the parent element to prevent layout shift before the Web Component renders:
 
 ```html
-<div class="size-4">
+<div class="size" style="--size: 4">
   <z-icon icon="smile"></z-icon>
 </div>
 ```

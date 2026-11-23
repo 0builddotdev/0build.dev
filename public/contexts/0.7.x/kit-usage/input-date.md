@@ -18,6 +18,16 @@ Add a `name` attribute to automatically generate a hidden input field for form s
 <z-input-date name="date"></z-input-date>
 ```
 
+Pass `form="<id>"` to associate the rendered hidden `<input>` with an external `<form>` when placing `<z-input-date>` outside a `<form>` tag:
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-date name="date" form="my-form"></z-input-date>
+```
+
 ## Prepopulating values
 
 Pass `value` in `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format, or add `today` to default to the current date and time.
@@ -304,7 +314,13 @@ Supports the same targets as `cls` (see [Available cls targets](#available-cls-t
 
 ## Custom icons
 
-Customize the calendar icon using `<template data-fn="icons">`:
+Customize icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults):
+
+```html
+<template id="z-icons">
+  <svg data-key="calendar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="..." /></svg>
+</template>
+```
 
 ```html
 <z-input-date cls="z-input-fake justify-between">
@@ -316,9 +332,11 @@ Customize the calendar icon using `<template data-fn="icons">`:
 
 ### Available icon keys
 
-| Key        | Description                           |
-| ---------- | ------------------------------------- |
-| `calendar` | Calendar icon displayed in the button |
+| Key             | Description                                 |
+| --------------- | ------------------------------------------- |
+| `calendar`      | Calendar icon displayed in the button       |
+| `chevron-left`  | Left navigation arrow icon in the calendar  |
+| `chevron-right` | Right navigation arrow icon in the calendar |
 
 ## Attributes
 
@@ -339,6 +357,7 @@ Customize the calendar icon using `<template data-fn="icons">`:
 | `clock`                  | String  | 12h           | Clock format for time input: `12h` or `24h`. Only used when `with-time` is enabled.                                   |
 | `require-time`           | Boolean | false         | Makes time input required when `with-time` is enabled.                                                                |
 | `name`                   | String  |               | Name attribute for the hidden input field, enabling form submission.                                                  |
+| `form`                   | String  |               | Associates the hidden input field with an external `<form>` by its `id`, allowing placement outside `<form>`. |
 | `disabled`               | Boolean | false         | Disables the entire component, preventing user interaction.                                                           |
 | `required`               | Boolean | false         | Marks the input as required for form validation.                                                                      |
 | `placeholder`            | String  |               | Custom placeholder text. Overrides default i18n placeholder.                                                          |

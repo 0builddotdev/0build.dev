@@ -256,7 +256,7 @@ To remove the outer padding of the first and last columns so that they are flush
 <table class="z-table z-table-divider z-table-justify">
   <thead>
     <tr>
-      <th class="w-40">Table Heading</th>
+      <th class="w" style="--w: 40">Table Heading</th>
       <th>Table Heading</th>
       <th>Table Heading</th>
     </tr>
@@ -300,7 +300,7 @@ To vertically center table content, just add the `.z-table-middle` class. You ca
 <table class="z-table z-table-middle z-table-divider">
   <thead>
     <tr>
-      <th class="w-40">Table Heading</th>
+      <th class="w" style="--w: 40">Table Heading</th>
       <th>Table Heading</th>
       <th>Table Heading</th>
     </tr>
@@ -462,7 +462,7 @@ To modify the column width or content, you can use one of the following classes.
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `.z-table-shrink ` | Add this class to a `<th>` or `<td>` element to reduce the column width to fit its content.                                |
 | `.z-table-expand`  | Add this class to a `<th>` or `<td>` element to expand the column width to fill the remaining space and apply a min-width. |
-| `.w-*`              | Add one of the width utility classes to a `<th>` or `<td>` element to modify the column width.           |
+| `.w` / `.[w]` / `.w-*` | Add a width utility class to a `<th>` or `<td>` element to modify the column width. |
 
 ```html
 <th class="z-table-shrink"></th>
@@ -474,7 +474,7 @@ To modify the column width or content, you can use one of the following classes.
     <tr>
       <th class="z-table-shrink">Shrink</th>
       <th class="z-table-expand">Expand</th>
-      <th class="w-40">Width Small</th>
+      <th class="w" style="--w: 40">Width Small</th>
     </tr>
   </thead>
   <tbody>
@@ -529,7 +529,7 @@ To optimize the display of table cells and their specific content, you can add o
         <th class="z-table-shrink"></th>
         <th class="z-table-shrink">Preserve</th>
         <th class="z-table-expand">Expand + Link</th>
-        <th class="w-40">Truncate</th>
+        <th class="w" style="--w: 40">Truncate</th>
         <th class="z-table-shrink text-nowrap">Shrink + Nowrap</th>
       </tr>
     </thead>

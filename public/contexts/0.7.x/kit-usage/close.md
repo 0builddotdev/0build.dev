@@ -37,7 +37,7 @@ Use `.z-modal-close` with `data-z-close` inside a [Modal component](/docs/latest
 ```html
 <div class="z-modal" id="modal" data-z-modal>
   <div class="z-modal-dialog z-modal-body">
-    <button class="z-modal-close absolute right-4 top-4" type="button" aria-label="Close" data-z-close></button>
+    <button class="z-modal-close absolute right top" style="--right: 4; --top: 4" type="button" aria-label="Close" data-z-close></button>
   </div>
 </div>
 ```

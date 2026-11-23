@@ -2,7 +2,7 @@
 
 ## Usage
 
-Add `data-z-grid="masonry: true"` (or `z-grid="masonry: true"`) to a `<div>` with `.flex` and `.flex-wrap` or `.grid` / `.display-grid` to create a gap-free masonry layout.
+Add `data-z-grid="masonry: true"` (or `z-grid="masonry: true"`) to a `<div>` with `.display-flex` and `.flex-wrap` or `.display-grid` to create a gap-free masonry layout.
 
 ```html
 <div

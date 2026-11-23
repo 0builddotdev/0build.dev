@@ -26,6 +26,16 @@ There are several ways to capture values from the `<z-input-time>` component. Th
 <z-input-time name="time"></z-input-time>
 ```
 
+To use `<z-input-time>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden `<input>` element. See [Web Components — Form integration](/docs/latest/kit/web-components#using-components-outside-a-form).
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-time name="time" form="my-form"></z-input-time>
+```
+
 ## Prepopulating values
 
 To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.
@@ -63,7 +73,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 
 ## Preventing layout shift
 
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+To avoid a flash of unstyled content while the component hydrates, reserve height on the parent element (see [Preventing layout shift](/docs/latest/kit/web-components#preventing-layout-shift)):
 
 ```html
 <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
@@ -73,41 +83,7 @@ When loading Web Components, there may be a brief delay before the content is fu
 
 ## Internationalization
 
-The Input Time component supports internationalization through multiple methods with the following priority order (highest to lowest):
-
-- **Component-level i18n** (via `i18n` attribute or script tag)
-- **Global component-specific namespace** (via `<script id="z-i18n">`)
-- **Default values**
-
-### Using the i18n attribute
-
-<Snippet project="kit" component="input_time.i18n" />
-
-### Using a configuration script
-
-<Snippet project="kit" component="input_time.i18n_config" />
-
-### Using global i18n
-
-Place this in your document `<head>` or before any input-time components:
-
-```html
-<script id="z-i18n" type="application/json">
-  {
-    "z-input-time": {
-      "am": "AM",
-      "pm": "PM",
-      "hour-label": "Hour",
-      "minute-label": "Minute",
-      "meridiem-label": "AM/PM",
-      "time-label": "Time",
-      "hour-placeholder": "HH",
-      "minute-placeholder": "MM",
-      "invalid-time": "Invalid time format"
-    }
-  }
-</script>
-```
+The Input Time component supports localization through the `i18n` attribute, `<script type="application/json" data-fn="config">`, or a global `<script id="z-i18n">` block using the `"z-input-time"` namespace. See [Web Components — Internationalization](/docs/latest/kit/web-components#internationalization) for usage and priority order.
 
 ### Available i18n options
 
@@ -123,51 +99,9 @@ Place this in your document `<head>` or before any input-time components:
 | `minute-placeholder` | MM                  | Placeholder text for minute input       |
 | `invalid-time`       | Invalid time format | Error message for invalid time format   |
 
-## Custom classes
+## Custom classes and inline styles
 
-The Input Time component supports custom CSS classes through the `cls` attribute. This allows you to style specific elements within the time input without modifying the component's internal structure.
-
-### Using simple string format
-
-Apply a class to the default element (container):
-
-```html
-<z-input-time cls="my-time-input"></z-input-time>
-```
-
-### Using JSON object format
-
-Target specific elements within the input time:
-
-```html
-<z-input-time
-  cls='{
-    "container": "time-input-wrapper",
-    "input": "z-input z-form-small",
-    "hour-input": "hour-field",
-    "minute-input": "minute-field",
-    "separator": "time-separator",
-    "meridiem-button": "am-pm-toggle z-button",
-    "button": "z-button"
-  }'
-></z-input-time>
-```
-
-### Using configuration script
-
-```html
-<z-input-time>
-  <script type="application/json" data-fn="config">
-    {
-      "cls": {
-        "container": "z-input-time",
-        "input": "z-input",
-        "meridiem-button": "z-input-fake"
-      }
-    }
-  </script>
-</z-input-time>
-```
+Customize internal element classes with `cls` and inline styles with `stl` (simple string format targets `container`, and `stl` supports the exact same targets as `cls`). See [custom classes](/docs/latest/kit/web-components#custom-classes) and [custom inline styles](/docs/latest/kit/web-components#custom-inline-styles) for formats and configuration scripts.
 
 ### Available cls targets
 
@@ -181,55 +115,6 @@ Target specific elements within the input time:
 | `meridiem-button` | The AM/PM toggle button (12-hour clock only)                |
 | `button`          | Base button class (fallback for meridiem-button)            |
 
-## Custom inline styles
-
-The Input Time component supports custom inline styles through the `stl` attribute. This allows you to apply specific CSS styles to individual elements within the time input.
-
-### Using simple string format
-
-Apply styles to the default element (container):
-
-```html
-<z-input-time
-  stl="display\: flex; gap\: 8px; align-items\: center;"
-></z-input-time>
-```
-
-### Using JSON object format
-
-Target specific elements with custom styles:
-
-```html
-<z-input-time
-  stl='{
-    "container": "display: flex; gap: 0.5rem;",
-    "input": "width: 60px; text-align: center; font-size: 1rem;",
-    "hour-input": "border: 2px solid #1e87f0;",
-    "separator": "font-weight: bold; color: #666;",
-    "meridiem-button": "min-width: 60px; padding: 0.5rem;"
-  }'
-></z-input-time>
-```
-
-### Using configuration script
-
-```html
-<z-input-time>
-  <script type="application/json" data-fn="config">
-    {
-      "stl": {
-        "container": "gap: 0.5rem;",
-        "input": "font-size: 1.125rem;"
-      }
-    }
-  </script>
-</z-input-time>
-```
-
-### Available stl targets
-
-The `stl` attribute supports the same targets as the `cls` attribute. See the [Available cls targets](#available-cls-targets) table above for a complete list of targetable elements.
-
 ## Attributes
 
 The following attributes are available for this component:
@@ -242,6 +127,7 @@ The following attributes are available for this component:
 | `min`                    | String  |         | Minimum allowed time in HH:MM format.                                                        |
 | `max`                    | String  |         | Maximum allowed time in HH:MM format.                                                        |
 | `name`                   | String  |         | Name attribute for the hidden input field, enabling form submission.                         |
+| `form`                   | String  |         | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false   | Disables all input fields, making the entire component read-only.                            |
 | `required`               | Boolean | false   | Marks the time input as required for form validation.                                        |
 | `value`                  | String  |         | Pre-populated time value in 24-hour format (HH:MM).                                          |

@@ -598,7 +598,7 @@ A much easier way is to use the [SVG component](/docs/latest/kit/svg) by adding 
 
 ```html
 <div class="display-grid gap md:grid-cols" style="--gap: 4; --md-grid-cols: 2">
-  <div class="z-animation-toggle flex justify-center" tabindex="0">
+  <div class="z-animation-toggle display-flex justify-center" tabindex="0">
     <img
       class="z-animation-stroke"
       src="/images/strokes.svg"
@@ -608,7 +608,7 @@ A much easier way is to use the [SVG component](/docs/latest/kit/svg) by adding 
       data-z-svg="stroke-animation: true"
     />
   </div>
-  <div class="z-animation-toggle flex justify-center" tabindex="0">
+  <div class="z-animation-toggle display-flex justify-center" tabindex="0">
     <img
       class="z-animation-stroke z-animation-reverse"
       src="/images/strokes.svg"

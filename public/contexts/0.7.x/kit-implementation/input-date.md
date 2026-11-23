@@ -21,6 +21,16 @@ There are several ways to capture values from the `<z-input-date>` component. Th
 <z-input-date name="date"></z-input-date>
 ```
 
+To use `<z-input-date>` outside a `<form>` tag, pass the `form` attribute matching the target form's `id`. The component forwards `form` onto its rendered hidden `<input>` element.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-date name="date" form="my-form"></z-input-date>
+```
+
 ## Prepopulating values
 
 To prepopulate the Input Date component with an existing value, simply pass the `value` attribute with a `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format. To prepopulate with current date and time, just use the `today` attribute and it will automatically set the current date and time as the default value.
@@ -390,7 +400,7 @@ The `stl` attribute supports the same targets as the `cls` attribute. See the [A
 
 ## Custom icons
 
-The Input Date component allows you to customize the calendar icon through the template system:
+The Input Date component allows you to customize icons locally via `<template data-fn="icons">` or globally via `<template id="z-icons">` (priority: local `<template data-fn="icons">` -> global `<template id="z-icons">` -> built-in defaults):
 
 ```html
 <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
@@ -418,11 +428,25 @@ The Input Date component allows you to customize the calendar icon through the t
 </div>
 ```
 
+### Using global icons
+
+Define `<template id="z-icons">` once in your document to share the icon across all `<z-input-date>` instances:
+
+```html
+<template id="z-icons">
+  <svg data-key="calendar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+    <path d="..." />
+  </svg>
+</template>
+```
+
 ### Available icon keys
 
-| Key        | Description                           |
-| ---------- | ------------------------------------- |
-| `calendar` | Calendar icon displayed in the button |
+| Key             | Description                                 |
+| --------------- | ------------------------------------------- |
+| `calendar`      | Calendar icon displayed in the button       |
+| `chevron-left`  | Left navigation arrow icon in the calendar  |
+| `chevron-right` | Right navigation arrow icon in the calendar |
 
 ## Attributes
 
@@ -445,6 +469,7 @@ The following attributes are available for this component:
 | `clock`                  | String  | 12h                                                   | Clock format for time input: `12h` or `24h`. Only used when `with-time` is enabled.                                   |
 | `require-time`           | Boolean | false                                                 | Makes time input required when `with-time` is enabled.                                                                |
 | `name`                   | String  |                                                       | Name attribute for the hidden input field, enabling form submission.                                                  |
+| `form`                   | String  |                                                       | Associates the hidden input field with an external `<form>` by its `id`, allowing the component to be used outside a `<form>` tag. |
 | `disabled`               | Boolean | false                                                 | Disables the entire component, preventing user interaction.                                                           |
 | `required`               | Boolean | false                                                 | Marks the input as required for form validation.                                                                      |
 | `placeholder`            | String  |                                                       | Custom placeholder text. Overrides default i18n placeholder.                                                          |

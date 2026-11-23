@@ -8,7 +8,6 @@ meta:
   description: Easily create nice looking forms with different styles and layouts.
 keywords: "input,select,textarea,radio,checkbox,range,toggle switch,range,radio card,toggle field"
 context: https://0build.dev/contexts/0.7.x/kit-implementation/form.md
-dot: true
 ---
 
 import Snippet from "snippets/component.astro";
@@ -92,12 +91,12 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 ```html
 <form class="z-form-stacked">
   <div>
-    <label class="z-form-label block"></label>
-    <div class="z-form-controls">…</div>
+    <label class="z-form-label display-block"></label>
+    <div class="z-form-controls">...</div>
   </div>
   <div>
     <div class="z-form-label"></div>
-    <div class="z-form-controls">…</div>
+    <div class="z-form-controls">...</div>
   </div>
 </form>
 ```
@@ -224,10 +223,10 @@ Give every radio in the group the same `name` attribute so only one card can be 
 The radio card supports the same [size modifiers](#size-modifiers) as the other form controls. Add one of the `.z-form-*` size classes to the `.z-radio-card` element.
 
 ```html
-<label class="z-radio-card z-form-xsmall">…</label>
-<label class="z-radio-card z-form-small">…</label>
-<label class="z-radio-card z-form-medium">…</label>
-<label class="z-radio-card z-form-large">…</label>
+<label class="z-radio-card z-form-xsmall">...</label>
+<label class="z-radio-card z-form-small">...</label>
+<label class="z-radio-card z-form-medium">...</label>
+<label class="z-radio-card z-form-large">...</label>
 ```
 
 <Snippet project="kit" component="form.radio_card_size" />
@@ -237,7 +236,7 @@ The radio card supports the same [size modifiers](#size-modifiers) as the other 
 Add the `.z-form-danger` class to the `.z-radio-card` element to notify the user that the selection is not validated. It changes the focus ring and the selected border to the danger color.
 
 ```html
-<label class="z-radio-card z-form-danger">…</label>
+<label class="z-radio-card z-form-danger">...</label>
 ```
 
 <Snippet project="kit" component="form.radio_card_danger" />
@@ -382,8 +381,8 @@ Set the appropriate WAI-ARIA roles, states and properties to the Form component.
 ```html
 <fieldset class="z-fieldset">
   <legend class="z-legend">Story type</legend>
-  <label class="z-radio-card">…</label>
-  <label class="z-radio-card">…</label>
+  <label class="z-radio-card">...</label>
+  <label class="z-radio-card">...</label>
 </fieldset>
 ```
 
