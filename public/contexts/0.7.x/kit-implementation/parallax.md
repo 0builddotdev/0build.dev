@@ -38,7 +38,7 @@ Set one of the options to create an animation stop. The property is animated fro
   data-z-parallax="bgy: -200"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <h1
@@ -63,7 +63,7 @@ To set a custom start value, create another animation stop by using two values s
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div
@@ -101,7 +101,7 @@ To better control the property animation, you can set intermediate stops along t
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div
@@ -139,7 +139,7 @@ Set an optional stop position to specify the percentage along the animation sequ
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div
@@ -179,7 +179,7 @@ Different parallax animations can easily be nested.
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div
@@ -221,7 +221,7 @@ The animation starts and stops depending on the element position in the viewport
   data-z-parallax="bgy: -200"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <h1
@@ -250,7 +250,7 @@ To adjust the animation duration, set the `start` and `end` options. The `start`
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div class="mx display-inline-flex gap" style="--mx: auto; --gap: 4">
@@ -304,7 +304,7 @@ To adjust the easing of the animation, add the `easing` option. `0` transitions 
   class="z-overflow-hidden display-flex h bg-cover bg-image"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/dark.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/dark.jpg&quot;);
   "
 >
   <div class="m-auto display-inline-flex gap" style="--gap: 4">
@@ -415,7 +415,7 @@ CSS filters are an easy way to add graphical effects to any element on your page
   data-z-parallax="start: 100%; end: 100%; sepia: 100;"
   style="
     --h: 80;
-    --bg-image: url(&quot;https://0build.dev/images/light.jpg&quot;);
+    --bg-image: url(&quot;https://0716.0build.dev/images/light.jpg&quot;);
   "
 >
   <h1

@@ -278,7 +278,7 @@ To create a modal, that fills the entire page, add the `.z-modal-full` class.
     <div class="display-grid md:grid-cols" style="--md-grid-cols: 2">
       <div
         class="h-screen bg-cover bg-image"
-        style="--bg-image: url(&quot;https://0build.dev/images/photo.jpg&quot;)"
+        style="--bg-image: url(&quot;https://0716.0build.dev/images/photo.jpg&quot;)"
       ></div>
       <div class="p" style="--p: 8">
         <h1 class="z-h1">Headline</h1>
